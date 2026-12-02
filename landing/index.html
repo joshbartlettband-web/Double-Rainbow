@@ -40,6 +40,15 @@
   .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 14px; font-weight: 700;
          text-decoration: none; color: var(--bg); background: var(--gold); }
   .btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--teal); }
+  .btn.alt.gold { color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); }
+  .guide { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; margin: 32px 0 0; padding: 18px;
+           border-radius: 18px; background: var(--panel); box-shadow: inset 0 0 0 2px var(--gold); text-decoration: none; color: var(--ink); }
+  .guide:hover { filter: brightness(1.08); }
+  .guide img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .guide b { display: block; font-size: 1.45rem; line-height: 1.2; color: var(--gold); margin-bottom: 6px; }
+  .guide span { display: block; color: var(--soft); }
+  .guide em { display: inline-block; margin-top: 10px; font-style: normal; font-weight: 700; color: var(--teal); }
+  @media (min-width: 640px) { .guide { grid-template-columns: 1.2fr 1fr; } }
   .btn:hover { filter: brightness(1.08); }
   .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
   .hero > div { margin-bottom: 28px; }
@@ -143,6 +152,7 @@
       <div class="buttons">
         <a class="btn" href="webapp/try/">Try it in your browser</a>
         <a class="btn alt" href="webapp/installer/">Put it on an FM-1</a>
+        <a class="btn alt gold" href="guide/">How to play: the guide</a>
       </div>
       <p class="lede" style="font-size:1rem;margin:0">No FM-1? You can still play. Use the keys on the screen or your computer keyboard.</p>
       <p class="lede" style="font-size:1rem;margin:.6rem 0 0"><a href="double-rainbow.mp4" download="double-rainbow.mp4">Download the video</a> (two minutes) if you want to share it.</p>
@@ -151,6 +161,15 @@
       <source src="double-rainbow.mp4" type="video/mp4">
     </video>
   </section>
+
+  <a class="guide" href="guide/">
+    <img src="guide/panel.png" width="1400" height="874" alt="The FM-1 with a numbered badge on every control Double Rainbow uses">
+    <div>
+      <b>New here? Start with the guide</b>
+      <span>Every button on the FM-1 on one picture, what each screen means, the beats, the chords, the ear trainer, the arp and the songs, with pictures from the firmware and notes from the Keeper in the margins. Written for players about ten and up, and it prints on a few pages if it's going under a tree.</span>
+      <em>Read the guide &rarr;</em>
+    </div>
+  </a>
 
   <h2>The story</h2>
   <div class="story">

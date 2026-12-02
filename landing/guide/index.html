@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     How to play Double Rainbow: the guide, for players from about ten up. The pictures come from the firmware itself:
+     tools/landing/guide_shots.mjs and tools/landing/make_guide.py. The workflow copies landing/ to the site's root, so
+     this page is at /guide/. Written to WRITING.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play Double Rainbow</title>
+<meta name="description" content="How to play Double Rainbow on the M-VAVE FM-1, button by button, with pictures and notes from the Keeper. For players from about ten up.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to play Double Rainbow">
+<meta property="og:description" content="Every button on the FM-1, what each screen means, and how to find your way around 30 escaped sounds. With notes from the Keeper.">
+<meta property="og:image" content="panel.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23100b22'/%3E%3Cpath d='M2 13a6 6 0 0 1 12 0' fill='none' stroke='%23e86068' stroke-width='1.6'/%3E%3Cpath d='M4 13a4 4 0 0 1 8 0' fill='none' stroke='%23f0d678' stroke-width='1.6'/%3E%3Cpath d='M6 13a2 2 0 0 1 4 0' fill='none' stroke='%237896ec' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #100b22; --panel: #261a3e; --panel-2: #3a2856; --ink: #f6ead2; --soft: #d2c4e2; --dim: #9c8cb8;
+    --gold: #ffcd60; --teal: #3fe0c5; --paper: #2b2034; --paper-ink: #e9d9b8;
+    --violet: #a070e6; --blue: #6496ec; --green: #78ce8c; --yellow: #f0d678; --orange: #f0a060; --red: #e86068;
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --hand: "Georgia", "Iowan Old Style", "Palatino Linotype", serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--font); }
+  a { color: var(--teal); }
+  .bow { height: 8px; background: linear-gradient(90deg, var(--violet) 0 16.66%, var(--blue) 0 33.33%, var(--green) 0 50%,
+         var(--yellow) 0 66.66%, var(--orange) 0 83.33%, var(--red) 0); }
+  main { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+  .back { display: inline-block; margin: 18px 0 0; font-size: .95rem; }
+  h1 { font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: 1.05; margin: 28px 0 10px; color: var(--gold); letter-spacing: -.01em; }
+  h1 small { display: block; font-size: .4em; color: var(--dim); font-weight: 600; letter-spacing: .02em; margin-top: 8px; }
+  h2 { font-size: 1.6rem; line-height: 1.2; margin: 56px 0 12px; color: var(--gold); scroll-margin-top: 16px; }
+  h2 .n { display: inline-block; min-width: 1.6em; height: 1.6em; line-height: 1.6em; text-align: center; margin-right: 10px;
+          border-radius: 50%; background: var(--gold); color: var(--bg); font-size: .75em; vertical-align: .12em; }
+  h3 { font-size: 1.15rem; margin: 28px 0 6px; color: var(--ink); }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 1.15rem; color: var(--soft); }
+  .toc { background: var(--panel); border-radius: 16px; padding: 16px 20px; margin: 22px 0 0; }
+  .toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+  .toc li { margin: 0 0 4px; break-inside: avoid; }
+  .ledger { position: relative; background: var(--paper); color: var(--paper-ink); border-radius: 6px 18px 18px 6px;
+            border-left: 4px solid var(--gold); padding: 14px 18px 12px; margin: 18px 0 22px; font: italic 1.05rem/1.55 var(--hand); }
+  .ledger::before { content: "From the Keeper's ledger"; display: block; font: 700 .72rem/1.4 var(--font); letter-spacing: .12em;
+                    text-transform: uppercase; color: var(--gold); margin-bottom: 4px; font-style: normal; }
+  .ledger p { margin: 0 0 8px; }
+  .row { display: grid; gap: 18px; align-items: start; margin: 10px 0 0; }
+  .shot { margin: 0; }
+  .shot img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 12px; image-rendering: pixelated; }
+  .shot figcaption { font-size: .9rem; color: var(--dim); margin-top: 6px; max-width: 360px; line-height: 1.4; }
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0 0; }
+  .shots .shot img { max-width: 100%; }
+  .panel { display: block; width: 100%; height: auto; border-radius: 16px; margin: 12px 0 0; }
+  .controls { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+  .controls li { display: grid; grid-template-columns: 2.1em 1fr; gap: 10px; align-items: baseline; }
+  .controls .n { display: inline-block; width: 1.8em; height: 1.8em; line-height: 1.8em; text-align: center; border-radius: 50%;
+                 background: var(--gold); color: var(--bg); font-weight: 800; font-size: .85rem; }
+  .controls b { color: var(--ink); }
+  .controls span { color: var(--soft); }
+  kbd { font: 700 .82em/1 var(--font); background: var(--panel-2); color: var(--ink); border-radius: 6px; padding: 3px 6px;
+        border: 1px solid #4b3a68; white-space: nowrap; }
+  .tip { background: var(--panel); border-radius: 14px; padding: 12px 16px; margin: 14px 0; }
+  .tip::before { content: "Try this: "; font-weight: 800; color: var(--teal); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: 10px 0 0; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--panel-2); vertical-align: top; }
+  th { color: var(--teal); }
+  td:first-child { white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  .print { margin: 10px 0 0; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--panel-2); color: var(--dim); font-size: .95rem; }
+  @media (min-width: 700px) {
+    .row { grid-template-columns: 1fr 300px; }
+    .row.flip { grid-template-columns: 300px 1fr; }
+    .row.flip .shot { order: -1; }
+    .shots { grid-template-columns: repeat(4, 1fr); }
+    .shots.three { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 520px) { .toc ol { columns: 1; } }
+  @media print {
+    :root { --bg: #fff; --ink: #000; --soft: #222; --dim: #444; --panel: #f2eef8; --paper: #f7f0e0; --paper-ink: #2a2116; --gold: #7a4b00; --teal: #00665a; --panel-2: #ccc; }
+    body { font-size: 12pt; }
+    .back, .print, .bow { display: none; }
+    h2 { break-after: avoid; }
+    .shot, .ledger, .tip, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="bow"></div>
+<main>
+  <a class="back" href="../">&larr; Double Rainbow</a>
+  <h1>How to play Double Rainbow<small>A FIELD GUIDE TO 30 ESCAPED SOUNDS, FOR THE M-VAVE FM-1</small></h1>
+  <p class="lede">Somewhere in the hills lives the Keeper, who catches sounds in glass jars and keeps them on shelves in a room with no light. Thirty of them have gotten out, and they all ended up in your FM-1. This guide shows you how to play them, and how to find out what each one is made of.</p>
+  <div class="ledger">
+    <p>Someone has been writing down how my sounds work and leaving the pages out where anyone can read them. I would like that to stop. Until it does, I will be keeping notes in the margins.</p>
+  </div>
+  <p>You don't need to know anything about synthesizers to start. Every character is a real kind of synth, though, and by the end of this guide you'll know the words a synth player uses for what you're hearing.</p>
+  <p class="print"><a href="#" onclick="window.print(); return false;">Print this guide</a> (it fits on a few pages, and the pictures come out fine in black and white).</p>
+
+  <nav class="toc" aria-label="Contents">
+    <b>In this guide</b>
+    <ol>
+      <li><a href="#need">What you need</a></li>
+      <li><a href="#install">Put it on your FM-1</a></li>
+      <li><a href="#map">Every button, on one picture</a></li>
+      <li><a href="#meet">Meet a character</a></li>
+      <li><a href="#knobs">The four knobs, and EDIT</a></li>
+      <li><a href="#codex">The codex: three pages each</a></li>
+      <li><a href="#beats">Beats and tempo</a></li>
+      <li><a href="#spellbook">The spellbook: five ways to play</a></li>
+      <li><a href="#arp">The arp</a></li>
+      <li><a href="#name">Put your name on it</a></li>
+      <li><a href="#melodee">The whole synth underneath</a></li>
+      <li><a href="#cheat">The cheat sheet</a></li>
+      <li><a href="#help">If something goes wrong</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="need"><span class="n">1</span>What you need</h2>
+  <p>An M-VAVE FM-1, a USB cable, and a computer or an Android phone with Chrome or Edge. Some USB cables only charge things and can't carry data. If the installer can't find your FM-1, try another cable first. Safari and iPhones can't install it.</p>
+  <p>No FM-1 yet? The <a href="../webapp/try/">browser version</a> is the same firmware running on your computer, with the FM-1 drawn on the screen. Everything in this guide works there too. You can click the buttons, or use your computer keyboard.</p>
+
+  <h2 id="install"><span class="n">2</span>Put it on your FM-1</h2>
+  <p>Open <a href="../webapp/installer/">the installer</a>, plug the FM-1 into the computer, and press <b>Install</b>. The browser asks if the page can use MIDI devices. Say yes, since that's how it talks to the FM-1. Installing takes about a minute.</p>
+  <p>While it writes, don't unplug the cable or switch the FM-1 off. The page says Done when it's finished, and the FM-1 starts up in Double Rainbow. It does that every time you switch it on from now on.</p>
+  <p>There's a box on the installer for a name, too. Type one before you press Install and the startup screen says hello to that name. Chapter 10 shows how to change it on the FM-1 itself.</p>
+
+  <h2 id="map"><span class="n">3</span>Every button, on one picture</h2>
+  <p>This is the FM-1 as the browser version draws it, in the same layout as the real one. The numbers match the list underneath. FX, ENV and LFO are dimmed because Double Rainbow doesn't use them.</p>
+  <a href="panel.png"><img class="panel" src="panel.png" width="1400" height="874" alt="The FM-1 from above, with numbered gold badges: 1 PRESETS, 2 the keys, 3 KNOB 1 to 4, 4 ALGORITHM, 5 SELECT, 6 MASTER, 7 OCT- and OCT+, 8 SCL, 9 EDIT, 10 GLO, 11 HOME, 12 SAVE, 13 ARP, 14 SEQ, 15 PLAY, 16 REC. FX, ENV and LFO are dimmed."></a>
+  <p style="font-size:.9rem;color:var(--dim);margin-top:6px">On a phone, tap the picture to see it bigger.</p>
+  <ul class="controls">
+    <li><span class="n">1</span><div><b>PRESETS</b> <span>turns to the next or the previous character. Hold GLO (10) while you turn it to jump five at a time.</span></div></li>
+    <li><span class="n">2</span><div><b>The keys</b> <span>play the character. The bottom row is the white keys, the top row the black ones.</span></div></li>
+    <li><span class="n">3</span><div><b>KNOB 1 to 4</b> <span>are the character's four knobs. Every character has its own four.</span></div></li>
+    <li><span class="n">4</span><div><b>ALGORITHM</b> <span>picks how the keys play: SOLO, WEAVE, CAST, SCRY or TRACE (chapter 8).</span></div></li>
+    <li><span class="n">5</span><div><b>SELECT</b> <span>changes the key the chords are in. In TRACE it picks the song.</span></div></li>
+    <li><span class="n">6</span><div><b>MASTER</b> <span>is the volume.</span></div></li>
+    <li><span class="n">7</span><div><b>OCT- and OCT+</b> <span>move the keys down or up an octave, two at most each way.</span></div></li>
+    <li><span class="n">8</span><div><b>SCL</b> <span>opens the codex, three pages about the character. Press it again to close it.</span></div></li>
+    <li><span class="n">9</span><div><b>EDIT</b>, <span>held down, shows what the knobs really move.</span></div></li>
+    <li><span class="n">10</span><div><b>GLO</b>, <span>held while you turn PRESETS, skips five characters at a time.</span></div></li>
+    <li><span class="n">11</span><div><b>HOME</b>, <span>held while you turn ALGORITHM, opens YOUR NAME.</span></div></li>
+    <li><span class="n">12</span><div><b>SAVE</b> <span>keeps your name. Held with HOME for 3 seconds, it opens the full synth underneath.</span></div></li>
+    <li><span class="n">13</span><div><b>ARP</b> <span>turns on the character's arp. Press it again for more settings. Hold it to turn the arp off.</span></div></li>
+    <li><span class="n">14</span><div><b>SEQ</b> <span>switches to the next beat.</span></div></li>
+    <li><span class="n">15</span><div><b>PLAY</b> <span>starts and stops the character's beat.</span></div></li>
+    <li><span class="n">16</span><div><b>REC</b> <span>is tap tempo. Tap it along to the beat you want.</span></div></li>
+  </ul>
+
+  <h2 id="meet"><span class="n">4</span>Meet a character</h2>
+  <div class="row">
+    <div>
+      <p>Switch the FM-1 on. After the moonbow, you meet Vesper, a moth in a velvet cape. Play a few keys.</p>
+      <p>At the top is the character's name, then the kind of synth it really is (PROPHET means a Prophet-5, built by Sequential in 1978), then which of the 30 you're on. Under that is the character's line. Vesper's is "Every note is her final scene."</p>
+      <p>The box on the left names what you just played. Hold three keys and it names the chord, like C or Am.</p>
+      <p>Watch the edge of the hill while you play. That's the sound itself, drawn as a wave. A soft sound makes smooth hills and a buzzy one makes sharp teeth. Some characters light up as they play.</p>
+      <p>Turn PRESETS for the next character. There are 30, and the dial goes round and round.</p>
+    </div>
+    <figure class="shot"><img src="screen-chord.png" width="480" height="480" alt="Vesper the moth on the FM-1's screen. The box at the top left says C, and the four knob cards say GLOW, BITE, BLOOM and DRIFT."><figcaption>Vesper, after a C chord. The hill's edge is the sound.</figcaption></figure>
+  </div>
+  <div class="ledger">
+    <p>The moth came the night jar twelve broke. A moth will follow any light that moves, and the Line glows when it moves. She makes it move. I keep watch.</p>
+  </div>
+  <p>The Line is what the Keeper calls that wave across the hills. Every sound that gets out makes it move, and the Keeper would very much like it to hold still.</p>
+
+  <h2 id="knobs"><span class="n">5</span>The four knobs, and EDIT</h2>
+  <p>The four cards at the bottom match the four knobs above the buttons. Each character's knobs have names that fit them. Vesper's are GLOW, BITE, BLOOM and DRIFT. Bog the swamp toad has SQUISH and GOO.</p>
+  <p>Hold EDIT and the cards change to what each knob really moves on the synth: CUTOFF, RESO, ATTACK, VIBRATO. Those are the words you'd see on a real synthesizer, so every character teaches you a few.</p>
+  <div class="shots" style="grid-template-columns: 1fr 1fr; max-width: 640px">
+      <figure class="shot"><img src="screen-knob.png" width="480" height="480" alt="Vesper with GLOW turned up to 79 percent."><figcaption>GLOW turned up.</figcaption></figure>
+      <figure class="shot"><img src="screen-edit.png" width="480" height="480" alt="Vesper's knob cards while EDIT is held: CUTOFF, RESO and ENV AMT, ATTACK and RELEASE, VINTAGE and VIBRATO."><figcaption>Hold EDIT: the real names.</figcaption></figure>
+    </div>
+  <p class="tip">Hold one long note and turn one knob all the way down, then all the way up. Then hold EDIT to find out what you just changed. Do that with all four, and you'll know that character better than most grown-ups do.</p>
+
+  <h2 id="codex"><span class="n">6</span>The codex: three pages each</h2>
+  <p>Press SCL to open the codex. Turn PRESETS to turn its pages, and press SCL again to close it.</p>
+  <div class="shots three">
+    <figure class="shot"><img src="screen-codex1.png" width="480" height="480" alt="Codex page one, the Keeper's ledger: The moth. Never caught. Not yet."><figcaption>Page 1: the Keeper's ledger, in the Keeper's own words.</figcaption></figure>
+    <figure class="shot"><img src="screen-codex2.png" width="480" height="480" alt="Codex page two: PROPHET-5, Sequential, 1978, and how it works."><figcaption>Page 2: the real synth, who made it and how it works.</figcaption></figure>
+    <figure class="shot"><img src="screen-codex3.png" width="480" height="480" alt="Codex page three, TRY THIS: hold a chord and turn GLOW up slowly."><figcaption>Page 3: something to try.</figcaption></figure>
+  </div>
+  <p>The first pages are clues. Read enough of them and you start to work out who the Keeper is, and why anyone would want to keep sounds in jars.</p>
+  <div class="ledger">
+    <p>I have not written down everything. Some things are better kept in a jar.</p>
+  </div>
+
+  <h2 id="beats"><span class="n">7</span>Beats and tempo</h2>
+  <div class="row">
+    <div>
+      <p>Every character has a beat that suits them, with drums and a bass. Press PLAY to start it and PLAY again to stop it. Play along on the keys while it runs. The bass follows the chords you pick (chapter 8).</p>
+      <p>Press SEQ for the next beat.</p>
+      <p>To change the speed, tap REC four times at the speed you want, like tapping your foot. While the beat plays, the top right corner shows the tempo in beats per minute (BPM), with a dot that blinks on each beat.</p>
+    </div>
+    <figure class="shot"><img src="screen-beat.png" width="480" height="480" alt="Vesper with a beat playing. The top right shows 120 and the line says 120 BPM."><figcaption>Four taps on REC: 120 BPM.</figcaption></figure>
+  </div>
+
+  <h2 id="spellbook"><span class="n">8</span>The spellbook: five ways to play</h2>
+  <p>ALGORITHM changes what the keys do. The five ways are named like spells. The line under the name tells you which one you're in.</p>
+  <h3>SOLO</h3>
+  <p>One key, one note. This is where you start.</p>
+  <h3>WEAVE: strum</h3>
+  <div class="row">
+    <div>
+      <p>Press a black key to pick a chord, then run a finger across the white keys to strum it, like a harp. The box names the chord, with a Roman numeral next to it. In the key of C, Am is the sixth chord, so it's vi. Musicians use the numbers because a song played as I, V, vi, IV works in any key.</p>
+      <p>The lower row of black keys plays the plain chords: F, G, Am, C and Dm. The upper row plays the same chords with a seventh added, which sounds jazzier. The very top black key plays Fm. It's borrowed from a sadder key, and it sounds bittersweet.</p>
+    </div>
+    <figure class="shot"><img src="screen-weave.png" width="480" height="480" alt="Shard the glass fox in WEAVE, strumming Am, marked vi."><figcaption>WEAVE: Am, the vi chord, strummed.</figcaption></figure>
+  </div>
+  <h3>CAST: chords under a tune</h3>
+  <div class="row">
+    <div>
+      <p>Hold a black key and its chord keeps playing, softer, while you play a tune on the white keys. That's how a band works: one player holds the chords, and another plays the melody on top.</p>
+      <p>Turn SELECT to move everything to a new key. The white keys follow, so the tune stays in key with the chords.</p>
+    </div>
+    <figure class="shot"><img src="screen-cast.png" width="480" height="480" alt="Shard in CAST, holding G7, marked V7."><figcaption>CAST: G7 under a G.</figcaption></figure>
+  </div>
+  <h3>SCRY: train your ear</h3>
+  <div class="row">
+    <div>
+      <p>The FM-1 plays something and you find it on the keys. OCT- and OCT+ pick what it asks: a note, a jump between two notes (an interval), or a chord. Get three right in a row and it adds a harder one. Miss twice and the right key blinks. PLAY asks the question again.</p>
+    </div>
+    <figure class="shot"><img src="screen-scry.png" width="480" height="480" alt="SCRY asking WHICH NOTE?, with a streak and best score."><figcaption>SCRY: which note was that?</figcaption></figure>
+  </div>
+  <h3>TRACE: learn a song</h3>
+  <div class="row">
+    <div>
+      <p>The next key lights up. Play it, and the one after that lights up, at whatever speed you like. Wrong keys don't count against you. There are 14 songs, from the Tetris theme (it's called Korobeiniki, and it's much older than Tetris) to Für Elise. SELECT or OCT picks the song, and PLAY plays it for you first.</p>
+    </div>
+    <figure class="shot"><img src="screen-trace.png" width="480" height="480" alt="TRACE on Korobeiniki: NEXT E, note 1 of 37."><figcaption>TRACE: note 1 of 37.</figcaption></figure>
+  </div>
+
+  <h2 id="arp"><span class="n">9</span>The arp</h2>
+  <div class="row">
+    <div>
+      <p>An arp, short for arpeggiator, plays the notes you hold one at a time, in a pattern, in time with the beat. Every character has its own.</p>
+      <p>Press ARP and hold a chord. The knob cards turn into the arp's settings, four at a time. Press ARP again for the next four, and so on through four groups, then back to the character's own knobs. The arp keeps playing the whole time.</p>
+      <p>The dots on the line are the rhythm. A bright dot plays, a dim one rests, and the gold one is playing right now. Hold ARP for about a second to turn the arp off.</p>
+      <p>A few characters, like Murk and Gloam, play by themselves once the arp is on. You don't have to hold anything.</p>
+    </div>
+    <figure class="shot"><img src="screen-arp.png" width="480" height="480" alt="Shard with the arp on. The line says ARP: NOTES with a row of dots, and the cards say SHAPE, RATE, RANGE and GATE."><figcaption>The arp's first four: SHAPE, RATE, RANGE, GATE.</figcaption></figure>
+  </div>
+  <p class="tip">Turn on the arp, hold three notes, then press ARP until the cards say HUMAN. Turn it up and the notes start to wobble a little, the way a person's hands would.</p>
+
+  <h2 id="name"><span class="n">10</span>Put your name on it</h2>
+  <div class="row flip">
+    <figure class="shot"><img src="screen-name.png" width="480" height="480" alt="YOUR NAME, with S A M typed in the boxes, and how to use it."><figcaption>YOUR NAME, with the help at the bottom.</figcaption></figure>
+    <div>
+      <p>Hold HOME and turn ALGORITHM. PRESETS picks a letter, and ALGORITHM moves to the next space. Press SAVE to keep it, or HOME to leave it as it was. From then on, the startup screen says hello to you.</p>
+    </div>
+  </div>
+
+  <h2 id="melodee"><span class="n">11</span>The whole synth underneath</h2>
+  <p>Double Rainbow sits on top of a full synthesizer called Melodee, with every engine, a sequencer and all 200 of the Prophet-5's original factory sounds. Hold HOME and SAVE together for 3 seconds to open it. It's a lot of synth, more like a grown-up's instrument. When you switch the FM-1 off and on again, you're back in Double Rainbow.</p>
+  <div class="ledger">
+    <p>The jars were never the whole of it. There is a room under the room. I do not go down there often.</p>
+  </div>
+
+  <h2 id="cheat"><span class="n">12</span>The cheat sheet</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>To do this</th><th>Do this</th></tr>
+    <tr><td>Next character</td><td>Turn PRESETS (hold GLO to jump five)</td></tr>
+    <tr><td>Change the sound</td><td>KNOB 1 to 4 (hold EDIT to see what they move)</td></tr>
+    <tr><td>Read about the character</td><td>SCL, then PRESETS turns the pages</td></tr>
+    <tr><td>Start or stop the beat</td><td>PLAY</td></tr>
+    <tr><td>Next beat</td><td>SEQ</td></tr>
+    <tr><td>Set the tempo</td><td>Tap REC along with it</td></tr>
+    <tr><td>Strum, chords, ear training, songs</td><td>Turn ALGORITHM: SOLO, WEAVE, CAST, SCRY, TRACE</td></tr>
+    <tr><td>Change the key</td><td>Turn SELECT</td></tr>
+    <tr><td>Higher or lower</td><td>OCT+ or OCT-</td></tr>
+    <tr><td>Arp on, more settings</td><td>ARP (hold it to turn the arp off)</td></tr>
+    <tr><td>Your name on the startup screen</td><td>Hold HOME, turn ALGORITHM</td></tr>
+    <tr><td>The full synth</td><td>Hold HOME and SAVE for 3 seconds</td></tr>
+    <tr><td>Louder or quieter</td><td>MASTER</td></tr>
+  </table>
+  </div>
+
+  <h2 id="help"><span class="n">13</span>If something goes wrong</h2>
+  <h3>No sound</h3>
+  <p>Turn MASTER up. If a knob makes a character very quiet (some have a knob for how long a note lasts), turn it back up, or turn PRESETS away and back.</p>
+  <h3>The installer can't find the FM-1</h3>
+  <p>Try a different USB cable. Some only charge and can't carry data. Close any other app or browser tab that uses MIDI, and use Chrome or Edge. If your computer shows the FM-1 under a strange name, the installer has a list called "Is the FM-1 under another name?"</p>
+  <h3>An FM-1 bought in autumn 2026 won't update</h3>
+  <p>FM-1s sold from autumn 2026 have a new memory chip. Older versions of Double Rainbow didn't know it, so they couldn't save and wouldn't update. The version on this site works with it. If your FM-1 is already stuck on an older one, open the installer and follow "Rescue an FM-1 that refuses updates". A grown-up will need a computer for one step.</p>
+  <h3>You want the original FM-1 back</h3>
+  <p>The installer has "Return to official V15" at the bottom. It backs up what you've made first.</p>
+  <div class="ledger">
+    <p>Thirty of them, loose. If you catch one, keep it somewhere quiet. I will know where it is.</p>
+  </div>
+
+  <footer>
+    <p>Double Rainbow is free and open source, by Josh, built on <a href="https://github.com/keremimo/melodee">Melodee</a>, which is built on <a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita. WEAVE was u/veecheech's idea, and SCRY and TRACE were u/nutty_cartoon's, all from r/MVaveFM1. Thank you!</p>
+    <p>The pictures in this guide come straight from the firmware. <a href="../">Back to Double Rainbow</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

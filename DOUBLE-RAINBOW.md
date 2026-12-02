@@ -524,6 +524,14 @@ the site's address; a tip card appears if a `DONATE_URL` repository variable or 
 the firmware itself: `node tools/landing/shots.mjs build/emu/melodee.wasm DIR`, then
 `python3 tools/landing/make_landing.py DIR` (rerun both when the characters or screens change).
 
+The guide (`landing/guide/`, at `/guide/` on the site) is how to play, for players about ten and up: every
+button on one picture (the browser version's FM-1 with a numbered badge on each control), what each screen means,
+the knobs and EDIT, the codex, beats and tap tempo, the five modes, the arp, YOUR NAME, Melodee underneath, a cheat
+sheet and what to do when something goes wrong, with notes from the Keeper in the margins. It prints. The landing
+page links it from the top buttons and a card under them. Its pictures come from the firmware:
+`node tools/landing/guide_shots.mjs build/emu/melodee.wasm DIR`, a 2x screenshot of the browser version's `#device`
+(switched on, wide), then `python3 tools/landing/make_guide.py DIR DEVICE.png`. Rerun them when the screens change.
+
 The installer (`web/index_pkg.html`, `web/fm1ota.js`) took four things from Album 01's (fm1-base, Charles Vestal): a
 check before installing (don't unplug, back up first), a clear message when the FM-1 runs M-VAVE's Open firmware (it
 takes only M-VAVE's own firmware, so the official firmware has to go back on first), a list to find an FM-1 that the
