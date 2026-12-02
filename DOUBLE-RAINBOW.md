@@ -531,6 +531,10 @@ sheet and what to do when something goes wrong, with notes from the Keeper in th
 page links it from the top buttons and a card under them. Its pictures come from the firmware:
 `node tools/landing/guide_shots.mjs build/emu/melodee.wasm DIR`, a 2x screenshot of the browser version's `#device`
 (switched on, wide), then `python3 tools/landing/make_guide.py DIR DEVICE.png`. Rerun them when the screens change.
+The guide's video (`landing/guide/how-to-play.mp4`, 1080 x 1350, about two minutes) walks its chapters on the FM-1
+drawn from above, the screen enlarged, each knob, button and key lit gold as it is used:
+`node tools/video/record_howto.mjs build/emu/melodee.wasm DIR`, then in DIR
+`python3 tools/video/compose_howto.py video DEVICE.png how-to-play.mp4` (DEVICE.png as above).
 
 The installer (`web/index_pkg.html`, `web/fm1ota.js`) took four things from Album 01's (fm1-base, Charles Vestal): a
 check before installing (don't unplug, back up first), a clear message when the FM-1 runs M-VAVE's Open firmware (it
