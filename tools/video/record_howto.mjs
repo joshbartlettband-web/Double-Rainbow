@@ -1,11 +1,16 @@
 // Double Rainbow, how to play (the guide's video): raw RGB frames (30 fps), a WAV, captions, and on each frame the keys
 // held and lit, the buttons held and the knobs just turned, so compose_howto.py can light each control as it is used.
-//   node tools/video/record_howto.mjs build/emu/melodee.wasm OUT_DIR   then compose_howto.py in OUT_DIR
+//   node tools/video/record_howto.mjs build/emu/melodee.wasm OUT_DIR [NARRATION_DIR]   then compose_howto.py in OUT_DIR
+// With NARRATION_DIR (tools/video/narrate.py's output), a scene shorter than its spoken line is stretched to fit it,
+// and the narration's start times go into captions.json for mix_narration.py.
 // Played on the browser build, as a player would (after record_tour.mjs): SCRY is answered and TRACE followed by
 // pressing the keys the firmware asks for, so the screen shows what the firmware did. The chapters follow
 // landing/guide/.
 import fs from "fs";
-const [wasmPath, out] = process.argv.slice(2);
+const [wasmPath, out, narrDir] = process.argv.slice(2);
+const SAID = narrDir ? JSON.parse(fs.readFileSync(`${narrDir}/narration.json`, "utf8")).lengths_ms : [];
+const SAY_AT = 400, SAY_TAIL = 1300;                                // a line starts this long into its scene, and the
+                                                                    // scene lasts at least this long after it ends
 const B = { FX: 0, SCL: 1, ENV: 2, LFO: 3, EDIT: 4, GLO: 5, HOME: 6, SAVE: 7, ARP: 8, SEQ: 9, PLAY: 10, REC: 11, OCTDN: 12, OCTUP: 13 };
 const EN = { SELECT: 0, ALGO: 1, PRESETS: 2, K1: 3, K2: 4, K3: 5, K4: 6 };
 const K = { F3: 0, G3: 2, A3: 4, B3: 6, C: 7, D: 9, E: 11, F: 12, G: 14, A: 16, B: 18, C2: 19, D2: 21, E2: 23, F2: 24, G2: 26 };
@@ -49,7 +54,9 @@ const trace = (t, n, step) => { let done = 0, next = 0; watch(t, (ms) => {
 // The scenes, slow enough for a ten-year-old to read each line and watch it happen: a caption, then the control glows
 // (CUE), then it is used, then a moment to listen. S(...) starts a scene and returns its start; t moves past it.
 let t = 0;
-const S = (ch, title, sub, ms) => { C(t, ch, title, sub); const s0 = t; t += ms; return s0; };
+const said = [];                                                    // [when each line starts, its index]
+const fit = (ms) => { const i = said.length; said.push([t + SAY_AT, i]); return Math.max(ms, SAID[i] ? SAY_AT + SAID[i] + SAY_TAIL : 0); };
+const S = (ch, title, sub, ms) => { C(t, ch, title, sub); const s0 = t; t += fit(ms); return s0; };
 const acid = [K.C, K.C, K.C2, K.C, K.D2, K.C, K.G, K.C];
 const riff = (s, times) => { for (let r = 0; r < times; r++) tune(s + r * 1700, acid, 210); };
 let s;
@@ -166,9 +173,10 @@ tap(s + 2200, B.SAVE);
 turnq(t, EN.PRESETS, 21, 60);                                       // (Tuppence)
 tapq(t + 1800, B.PLAY);
 C(t, 8, "There's more in the guide", "__END__");
+const endLen = fit(10000);
 tune(t + 2200, [K.A3, null, K.C, null, K.E, null, K.D, null, K.C, null, K.B3, null, K.C, null, K.E], 420);
-tapq(t + 8600, B.PLAY);
-const END = t + 10000;
+tapq(t + endLen - 1400, B.PLAY);
+const END = t + endLen;
 
 ev.sort((a, b) => a[0] - b[0]);
 const FPS = 30, SPF = 1470, frames = Math.ceil(END / 1000 * FPS);
@@ -204,6 +212,6 @@ wav.writeUInt16LE(1, 20); wav.writeUInt16LE(2, 22); wav.writeUInt32LE(44100, 24)
 wav.writeUInt16LE(4, 32); wav.writeUInt16LE(16, 34); wav.write("data", 36); wav.writeUInt32LE(pcm.length * 2, 40);
 pcm.forEach((v, i) => wav.writeInt16LE(Math.max(-32767, Math.min(32767, Math.round(v * g * 32767))), 44 + i * 2));
 fs.writeFileSync(`${out}/audio.wav`, wav);
-fs.writeFileSync(`${out}/captions.json`, JSON.stringify({ fps: FPS, frames, captions: cap, state, cues, arrows }));
+fs.writeFileSync(`${out}/captions.json`, JSON.stringify({ fps: FPS, frames, captions: cap, state, cues, arrows, said }));
 console.log(`frames ${frames}, audio ${(pcm.length / 2 / 44100).toFixed(1)} s, peak ${pk.toFixed(3)} (gain ${g.toFixed(2)})`);
 console.log(`char ${ex.web_dr_char()}, scry streak ${ex.web_dr_scry(2)}, trace pos ${ex.web_dr_trace(1)}`);

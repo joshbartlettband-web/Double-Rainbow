@@ -180,10 +180,11 @@ def frames(device, start=0, stop=None):
                 d.text((W // 2, 176 + i * 44), line, font=T2, fill=fade(SOFT, a), anchor="mm")
         yield im
 
+AUDIO = "audio_mixed.wav" if pathlib.Path("audio_mixed.wav").exists() else "audio.wav"   # (with the narration, if mixed)
 mode = sys.argv[1]
 if mode == "video":
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(fps), "-i", "-", "-i", "audio.wav", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
+                           "-r", str(fps), "-i", "-", "-i", AUDIO, "-c:v", "libx264", "-preset", "slow", "-crf", "20",
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
                            sys.argv[3] if len(sys.argv) > 3 else "how-to-play.mp4"], stdin=subprocess.PIPE)
     for im in frames(sys.argv[2]):
