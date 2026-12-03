@@ -531,8 +531,11 @@ sheet and what to do when something goes wrong, with notes from the Keeper in th
 page links it from the top buttons and a card under them. Its pictures come from the firmware:
 `node tools/landing/guide_shots.mjs build/emu/melodee.wasm DIR`, a 2x screenshot of the browser version's `#device`
 (switched on, wide), then `python3 tools/landing/make_guide.py DIR DEVICE.png`. Rerun them when the screens change.
-The guide's video (`landing/guide/how-to-play.mp4`, 1080 x 1350, about two minutes) walks its chapters on the FM-1
-drawn from above, the screen enlarged, each knob, button and key lit gold as it is used:
+The guide's video (`landing/guide/how-to-play.mp4`, 1080 x 1350, about six minutes) walks its chapters on the FM-1
+drawn from above, the screen enlarged, one step a caption, slow enough for a ten-year-old (Josh found the first cut
+too fast). A control glows a second before it is used and lights gold while it is; a knob to turn gets a rainbow arrow
+that spins the way to turn it, and a big copy of the knob or button beside the screen says TURN RIGHT, TURN LEFT,
+PRESS or HOLD:
 `node tools/video/record_howto.mjs build/emu/melodee.wasm DIR`, then in DIR
 `python3 tools/video/compose_howto.py video DEVICE.png how-to-play.mp4` (DEVICE.png as above).
 

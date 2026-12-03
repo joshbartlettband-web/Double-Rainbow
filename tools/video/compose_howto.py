@@ -2,9 +2,11 @@
 #   python3 compose_howto.py video DEVICE.png OUT.mp4        the video (ffmpeg)
 #   python3 compose_howto.py still DEVICE.png FRAME OUT.png   one frame, to check
 # DEVICE.png: the browser version's FM-1 (web/emu/index.html, wide, switched on, 2x), as tools/landing/make_guide.py
-# takes it. The FM-1's live screen goes in its screen; the controls light up gold as they are used, the keys held glow
-# and the keys the firmware lights (TRACE, SCRY's hints) get a teal ring. In Double Rainbow's colors.
-import json, pathlib, subprocess, sys
+# takes it. The FM-1's live screen goes in its screen, and again at 2x above it. A control glows a moment before it is
+# used (the recorder's cues) and lights up gold while it is; a knob being turned gets a rainbow arrow round it that
+# spins the way to turn it, and beside the big screen a big copy of that knob or button says what to do ("TURN RIGHT",
+# "PRESS", "HOLD"). The keys held glow; the keys the firmware lights (TRACE, SCRY's hints) get a teal ring.
+import json, math, pathlib, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 FONT = str(pathlib.Path(__file__).resolve().parents[2] / "assets" / "fonts" / "InterTight[wght].ttf")
 def font(size, w):
@@ -14,6 +16,9 @@ BG, PANEL, INK, SOFT, DIM = (16, 11, 34), (38, 26, 62), (246, 234, 210), (210, 1
 GOLD, TEAL = (255, 205, 96), (63, 224, 197)
 BOW = [(160, 112, 230), (100, 150, 236), (120, 206, 140), (240, 214, 120), (240, 160, 96), (232, 96, 104)]
 T1, T2, T3, TK = font(60, b"ExtraBold"), font(36, b"Medium"), font(28, b"SemiBold"), font(26, b"Bold")
+TB = font(30, b"ExtraBold")
+KNOB_NAME = {0: "SELECT", 1: "ALGORITHM", 2: "PRESETS", 3: "KNOB 1", 4: "KNOB 2", 5: "KNOB 3", 6: "KNOB 4"}
+BTN_NAME = {1: "SCL", 4: "EDIT", 5: "GLO", 6: "HOME", 7: "SAVE", 8: "ARP", 9: "SEQ", 10: "PLAY", 11: "REC", 12: "OCT-", 13: "OCT+"}
 CHAPTERS = ["", "Meet a character", "The four knobs", "The codex", "Beats and tempo", "Five ways to play", "The arp",
             "Your name", ""]
 GUIDE = "joshbartlettband-web.github.io/Double-Rainbow/guide"
@@ -37,6 +42,28 @@ KEYS.update({k: (36 + 12 + (a + 1) * PITCH, 332 + 256 * 0.25) for k, a in zip(BL
 def P(x, y): return DX0 + x * K, DY0 + y * K
 
 meta = json.load(open("captions.json")); caps = meta["captions"]; fps = meta["fps"]; n = meta["frames"]; ST = meta["state"]
+CUES, ARROWS = meta.get("cues", []), meta.get("arrows", [])
+
+def rainbow_arrow(d, cx, cy, r, w, t, direction):
+    """a 270-degree arc in the rainbow's six colors, spinning the way to turn (+1 right, clockwise), with an arrowhead
+    at its leading end"""
+    spin = (t * 0.2 * direction) % 360                     # (degrees: a slow turn, 72 a second)
+    for i, c in enumerate(BOW if direction > 0 else BOW[::-1]):
+        a0 = spin + i * 45
+        d.arc([cx - r, cy - r, cx + r, cy + r], a0, a0 + 46, fill=c, width=w)
+    lead = math.radians(spin + (270 if direction > 0 else 0))
+    tip = BOW[-1] if direction > 0 else BOW[0]
+    tx, ty = cx + r * math.cos(lead), cy + r * math.sin(lead)            # the arc's end, on its circle
+    fx, fy = -math.sin(lead) * direction, math.cos(lead) * direction     # the way it is going
+    nx, ny = math.cos(lead), math.sin(lead)
+    L = w * 1.9
+    d.polygon([(tx + fx * L, ty + fy * L), (tx + nx * L * 0.75, ty + ny * L * 0.75), (tx - nx * L * 0.75, ty - ny * L * 0.75)],
+              fill=tip)
+
+def chip(d, x, y, text, f, fg, bg):
+    w = d.textlength(text, font=f) + 30
+    d.rounded_rectangle([x - w / 2, y - 22, x + w / 2, y + 22], 22, fill=bg)
+    d.text((x, y + 1), text, font=f, fill=fg, anchor="mm")
 
 def wrap(d, text, f, width):
     words, lines, cur = text.split(), [], ""
@@ -72,7 +99,10 @@ def frames(device, start=0, stop=None):
         im.paste(frame.resize((480, 480), Image.NEAREST), (W // 2 - 240, SCR_Y))
         im.paste(frame.resize((round(240 * K), round(240 * K)), Image.LANCZOS), tuple(round(v) for v in P(300, 52)))
         d = ImageDraw.Draw(im, "RGBA")
-        held, lit, btn, turned = ST[f]
+        held, lit, btn, _ = ST[f]
+        arrows = [a_ for a_ in ARROWS if a_[0] <= t < a_[1]]
+        cues = [c_ for c_ in CUES if c_[0] <= t < c_[1]]
+        pulse = 0.55 + 0.45 * math.sin(t / 1000 * 2 * math.pi * 1.6)
         for k, (x, y) in KEYS.items():                          # the keys: held gold, lit by the firmware teal
             x0, y0 = P(x - KW / 2, y - KH / 2); x1, y1 = P(x + KW / 2, y + KH / 2)
             if (held >> k) & 1:
@@ -85,11 +115,52 @@ def frames(device, start=0, stop=None):
         for b, (x, y, w, h) in OCT.items():
             if (btn >> b) & 1:
                 d.rounded_rectangle([*P(x - 4, y - 4), *P(x + w + 4, y + h + 4)], 12, fill=(255, 205, 96, 70), outline=GOLD, width=5)
-        for r in turned:                                        # the knobs just turned
+        for c_ in cues:                                         # a button about to be used: it glows
+            b = c_[3]
+            if (btn >> b) & 1:
+                continue
+            if b in BTN:
+                x, y = BTN[b]; box = [*P(x - 5, y - 5), *P(x + GW + 5, y + GH + 5)]
+            elif b in OCT:
+                x, y, w_, h_ = OCT[b]; box = [*P(x - 5, y - 5), *P(x + w_ + 5, y + h_ + 5)]
+            else:
+                continue
+            d.rounded_rectangle(box, 12, outline=(255, 255, 255, int(255 * pulse)), width=4)
+        for _, _, r, direction in arrows:                       # a knob to turn: the rainbow arrow round it
             if r in KNOB:
                 x, y, rr = KNOB[r]
-                d.ellipse([*P(x - rr - 9, y - rr - 9), *P(x + rr + 9, y + rr + 9)], outline=GOLD, width=6)
-                d.ellipse([*P(x - rr - 9, y - rr - 9), *P(x + rr + 9, y + rr + 9)], fill=(255, 205, 96, 50))
+                cx, cy = P(x, y)
+                d.ellipse([cx - rr * K - 4, cy - rr * K - 4, cx + rr * K + 4, cy + rr * K + 4], fill=(255, 205, 96, 60))
+                rainbow_arrow(d, cx, cy, (rr + 16) * K, 8, t, direction)
+        # the big copy beside the big screen: the knob or button in play, and what to do with it
+        side = None
+        if arrows:
+            _, _, r, direction = arrows[-1]
+            side = ("knob", r, direction)
+        elif cues:
+            c_ = cues[-1]
+            side = ("btn", c_[3], c_[4])
+        if side:
+            if side[0] == "knob":
+                r, direction = side[1], side[2]
+                cx = 160 if r <= 2 else W - 160                 # (the side the real knob is on)
+                cy = SCR_Y + 260
+                d.text((cx, cy - 158), KNOB_NAME[r], font=TB, fill=GOLD, anchor="mm")
+                d.ellipse([cx - 62, cy - 62, cx + 62, cy + 62], fill=(46, 46, 50), outline=(90, 90, 96), width=4)
+                ang = math.radians(-90 + (t * 0.2 * direction) % 360)
+                d.line([cx + 18 * math.cos(ang), cy + 18 * math.sin(ang), cx + 50 * math.cos(ang), cy + 50 * math.sin(ang)],
+                       fill=INK, width=8)
+                rainbow_arrow(d, cx, cy, 98, 16, t, direction)
+                chip(d, cx, cy + 150, "TURN RIGHT" if direction > 0 else "TURN LEFT", TK, BG, GOLD)
+            else:
+                b, verb = side[1], side[2]
+                cx = 160 if b in (12, 13) else W - 160
+                cy = SCR_Y + 250
+                lit_now = (btn >> b) & 1
+                d.rounded_rectangle([cx - 92, cy - 62, cx + 92, cy + 62], 20, fill=(66, 58, 40) if lit_now else (46, 46, 50),
+                                    outline=GOLD if lit_now else (255, 255, 255, int(255 * pulse)), width=6)
+                d.text((cx, cy), BTN_NAME.get(b, "?"), font=TB, fill=(255, 69, 58) if b == 11 else INK, anchor="mm")
+                chip(d, cx, cy + 108, verb, TK, BG, GOLD)
         ch, title, sub = cur[1], cur[2], cur[3]
         if 1 <= ch <= 7:
             d.text((W // 2, 50), f"{ch} OF 7   ·   {CHAPTERS[ch].upper()}", font=TK, fill=fade(TEAL, a), anchor="mm")
