@@ -79,7 +79,7 @@ const KNOB = {                                     // [knob, the setting under i
   7: [0, E(4), "SQUISH (cutoff): brighter", (lo, hi) => hi.bright - lo.bright > 3],
   8: [0, E(4), "DUSK (cutoff): brighter", (lo, hi) => hi.bright - lo.bright > 3],
   9: [0, E(2), "BARK (modulator level): brighter", (lo, hi) => hi.bright - lo.bright > 3],
-  11: [0, F(P5_CUTOFF), "BLARE (Sequential's Iconic Brass, its cutoff): brighter", (lo, hi) => hi.bright - lo.bright > 3],
+  11: [0, F(P5_CUTOFF), "BLARE (his own brass, its cutoff): brighter", (lo, hi) => hi.bright - lo.bright > 3],
   12: [0, E(4), "DEEP (the cutoff, closing): darker", (lo, hi) => hi.bright - lo.bright < -3],
   13: [0, E(2), "KNOCK (modulator level): brighter", (lo, hi) => hi.bright - lo.bright > 3],
   14: [1, E(5), "WHISPER (breath for buzz): airier", (lo, hi) => hi.bright - lo.bright > 3],
@@ -106,12 +106,12 @@ for (let c = 0; c < N; c++) {
   loud.push(l.db);
   check(`${NAMES[c]} (PRESETS ${c ? "turned" : "at power-on"}): engine ${ex.web_engine(0)}, sounds (peak ${l.peak.toFixed(3)})`,
         ex.web_dr_char() === c && ex.web_engine(0) === ENGINE[c] && l.peak > 0.02);
-  if (c === GLINT) {                               // TONE: a Casio tone a detent, the card says which
+  if (c === GLINT) {                               // TONE: a tone a detent (16, tools/own_sounds.py), the card says which
     const cards = rows(screen(), 198, 240), a = level(phrase);
     turn(EN.K1, 4);
     const t = ex.web_dr_knob(0), b = level(phrase), cards5 = rows(screen(), 198, 240);
     turn(EN.K1, -60);
-    check(`GLINT: TONE steps through Casio's own tones (A-1 -> A-${t}: bright ${a.bright.toFixed(1)} -> ${b.bright.toFixed(1)}), and stops at A-1`,
+    check(`GLINT: TONE steps through her 16 tones (A-1 -> A-${t}: bright ${a.bright.toFixed(1)} -> ${b.bright.toFixed(1)}), and stops at A-1`,
           t === 5 && Math.abs(b.bright - a.bright) + Math.abs(b.db - a.db) > 1 && cards5 !== cards &&
           rows(screen(), 198, 240) === cards && ex.web_dr_knob(0) === 1 && ex.web_engine(0) === 15);
   }

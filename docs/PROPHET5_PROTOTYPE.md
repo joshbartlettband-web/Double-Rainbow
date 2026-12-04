@@ -112,13 +112,12 @@ velocity/envelope modulation, Poly-Mod, LFO/wheel and performance settings.
 STORE offers 128 slots, naming up to twenty characters, native USB dump and
 INIT. Store requires the normal stopped-transport/overwrite workflow.
 
-All 200 Sequential v1.03 programs are PROPHET's factory presets (1–200, after
-INIT at 0), always present whatever the user collection holds; they are dry, as
-the Prophet. Only INIT can be a factory favorite (the favorites store has no room
-for 200 more); copies in user slots can be starred. The default native P001–P128
-collection also contains the first 128. `assets/prophet5-factory/README.md` records
-the original download and SHA-256; `tools/gen_prophet_factory.py` verifies that
-source before generating firmware and mock-editor data. Missing/invalid banks
+In Double Rainbow, PROPHET's factory presets are its own programs (`tools/own_sounds.py`: VESPER, HERMIT and
+HOLLOW, after INIT at 0), always present whatever the user collection holds; they are dry, as the Prophet. Only
+INIT can be a factory favorite; copies in user slots can be starred. The default native collection holds the same
+programs in P001–P003 and leaves the rest empty. `tools/gen_prophet_factory.py` makes the firmware and mock-editor
+data from them. (Melodee itself ships Sequential's 200 v1.03 programs here; Double Rainbow leaves them out. They can
+be imported from Sequential's site as a `.syx`.) Missing/invalid banks
 use those ROM defaults without writing flash. Valid saved banks take precedence,
 including deliberately empty slots. Selecting Prophet starts on user P001 when it
 is used, otherwise on factory preset 1 (It's a Prophet 5).
@@ -183,8 +182,7 @@ Sources: [Sequential specifications](https://sequential.com/classics-reissued/pr
 [MIDI implementation 1.4](https://sequential.com/wp-content/uploads/2021/03/Prophet-5-MIDI-Implementation-1.4.pdf),
 [official sounds](https://sequential.com/support/download/prophet-5-10-sounds/) and
 [v1.03 archive](https://sequential.com/wp-content/uploads/2025/03/Prophet-510-Factory-Programs-ReadMe1.03.zip).
-The unmodified USER SysEx bank is included under `assets/prophet5-factory/`;
-factory patch data is attributed to Sequential separately from the software.
+Sequential's bank is not included in Double Rainbow.
 
 Both banks have 200 single-program frames, 159 bytes each: manufacturer 01,
 model **32**, command 02, group/program, and 152 packed bytes for **133 raw bytes**.

@@ -150,7 +150,7 @@ global `G_CLOCK` (id 2, label "CLK") 3 (INT, USB, TRS). `G_MIDI` (id 12) is an e
 | 25 PING | — | 0 |
 | 26 STEP_CHANGED (push) | — | index, then (v3) the selected track |
 
-**Presets past 127.** PROPHET has 201 factory presets (INIT, then Sequential's 200 v1.03 programs).
+**Presets past 127.** In Melodee PROPHET has 201 factory presets (INIT, then Sequential's 200 v1.03 programs); Double Rainbow has INIT and its own 3 (`tools/own_sounds.py`), so the rule below applies to Melodee's builds.
 A preset number is 7 bits where the tables above say "preset"; its high bits follow at the end of the
 reply (older editors ignore them, older firmware sends none: read them only if present). `PRESET` takes
 them as a third byte. `NAMES` pages: firmware before this sends one reply with every name and no totals;

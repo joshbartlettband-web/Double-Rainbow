@@ -44,7 +44,7 @@ int main(void)
     native_load(ENGI_CZ,127,0);
     bad+=check("native CZ load keeps effects, modulation and pattern",!memcmp(cz_patch[0].raw,cz,144) && TSEL->p[P_DIST]==47 && TSEL->p[P_LD_PIT]==12 && TSEL->step[0].note[0]==60);
     uint32_t total,cur=eng_list_pos(&total);
-    bad+=check("Z128 occupies the next ordinary preset position after CZ factory tones",total==66 && cur==65 && user_of(TSEL)==127);
+    bad+=check("Z128 occupies the next ordinary preset position after the built-in CZ tones",total==CZ_FACTORY_N+2u && cur==CZ_FACTORY_N+1u && user_of(TSEL)==127);
     eng_list_step(1);bad+=check("ordinary engine preset scrolling wraps from Z128 to INIT",TSEL->eng_req==ENGI_CZ && TSEL->preset==0 && !TSEL->user);
     eng_list_step(-1);bad+=check("ordinary engine preset scrolling returns to Z128",TSEL->user==128 && !memcmp(cz_patch[0].raw,cz,144));
     cur=preset_all_pos(&total);uint32_t k,e=preset_all_at(cur,&k);

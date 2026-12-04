@@ -68,8 +68,9 @@ stay in the factory preset list, and unsaved user slots start empty.
 
 ## Factory tones
 
-Casio's 64 CZ-1 preset tones are built into the firmware (`assets/cz1-factory/`, see its README for
-where they come from). PRESETS 1–64 load these factory tones independently of the native user collection.
+Double Rainbow's own 16 CZ-1 tones are built into the firmware (`tools/own_sounds.py`, set on the panel and encoded
+as `cz_legacy.h` does). PRESETS 1–16 load them independently of the native user collection, and the default BANK A
+holds them. Casio's own tones are not included; import them as a `.syx` if you have them.
 
 ## Device pages: dim values
 

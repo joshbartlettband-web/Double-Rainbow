@@ -53,10 +53,10 @@ const CAST = [[CH.SHARD, "SHARD, a glass fox: FM, like the DX7", (s) => tune(s, 
               [CH.TOCK, "TOCK, a clockwork beetle: the 808", (s) => tune(s, [K.F3, K.A3, K.G3, K.A3, K.F3, K.A3, K.G3, K.B3], 150)],
               [CH.MOTE, "MOTE, a gremlin: an old game console", (s) => tune(s, [K.C, K.E, K.G, K.C2, K.G], 200)],
               [CH.MURK, "MURK, a jellyfish: phase distortion", (s) => hold(s, [K.C, K.E, K.A], 1200)],
-              [CH.GLINT, "GLINT, a magpie: Casio's CZ-1, its own 64 tones", (s) => tune(s, [K.A, K.E, K.C, K.E], 280)],
+              [CH.GLINT, "GLINT, a magpie: a CZ-1 and 16 tones of her own", (s) => tune(s, [K.A, K.E, K.C, K.E], 280)],
               [CH.CAIRN, "CAIRN, stacked pebbles: struck stones and a kalimba", (s) => tune(s, [K.C, K.D, K.E, K.G], 260)],
               [CH.GLOAM, "GLOAM, the Keeper's logbook: tower bells", (s) => { note(s, K.C, 500); note(s + 550, K.G3, 650); }],
-              [CH.FLITTER, "FLITTER, a bat with a squeezebox: the CZ-1's accordion", (s) => tune(s, [K.C, K.E, K.G, K.E, K.C], 220)],
+              [CH.FLITTER, "FLITTER, a bat with a squeezebox: a CZ-1 accordion", (s) => tune(s, [K.C, K.E, K.G, K.E, K.C], 220)],
               [CH.DOZE, "DOZE, a snail in a gramophone horn: lo-fi", (s) => tune(s, [K.E, K.D, K.C], 480)],
               [CH.BRAMBLE, "BRAMBLE, a hedgehog: bottle caps on an 808", (s) => tune(s, [K.F3, K.A3, K.G3, K.A3, K.F3, K.F3, K.G3, K.A3], 150)]];
 CAST.forEach(([c, sub, play], i) => { go(t, c); C(t, "1. Meet 30 escaped sounds", sub); play(t + 350); t += 1800; });
@@ -83,7 +83,7 @@ tap(t + 400, B.PLAY);
 C(t, "4. A beat for everyone", "PLAY: Mote's ARCADE. The bass follows the key");
 tune(t + 800, [K.C, K.E, K.G, K.E, K.A, K.G, K.E, K.D], 200);
 go(t + 2700, CH.HERMIT);
-C(t + 2700, "4. A beat for everyone", "HERMIT, a crab in a horn: PARADE, and Sequential's Iconic Brass");
+C(t + 2700, "4. A beat for everyone", "HERMIT, a crab in a horn: PARADE, and his own brass");
 hold(t + 3300, [K.C, K.E, K.G], 700); hold(t + 4100, [K.D, K.F, K.A], 700); hold(t + 4900, [K.E, K.G, K.B], 900);
 C(t + 6000, "4. A beat for everyone", "tap REC to set the tempo. It shows at the top while it plays");
 for (let i = 0; i < 5; i++) tap(t + 6100 + i * 430, B.REC);

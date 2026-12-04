@@ -27,7 +27,9 @@ Hold HOME and SAVE for 3 seconds and you're in the full Melodee firmware underne
 
 Double Rainbow is built on [Melodee](https://github.com/keremimo/melodee) by keremimo, which is built on
 [Felucca](https://github.com/hugelton/Felucca) by Leo Kuroshita (Hügelton Instruments). The engines, the sequencer,
-the editor and the installer are theirs. The characters, the Keeper's codex, SCRY and TRACE are new here.
+the editor and the installer are theirs. The characters, the Keeper's codex, SCRY and TRACE are new here, and so are the CZ-1 tones and Prophet programs
+the characters play (`tools/own_sounds.py`). Melodee ships Casio's CZ-1 tones and Sequential's Prophet-5 programs;
+Double Rainbow leaves them out.
 It's the older sibling of [Rainbow mode](https://github.com/joshbartlettband-web/felucca-rainbow), a toy I made on
 Felucca for my four-year-old.
 
@@ -43,5 +45,4 @@ the version's digits, so 1.0 is FM-1_69610. Building it yourself: [BUILDING.md](
 ## License
 
 GPL-3.0, like Melodee and Felucca. The package also carries three files from JieLi's AC79 SDK (Apache-2.0).
-[LICENSING.md](LICENSING.md) lists every part and whose it is, including the Casio CZ-1 tones and Sequential's
-Prophet-5 programs.
+[LICENSING.md](LICENSING.md) lists every part and whose it is.

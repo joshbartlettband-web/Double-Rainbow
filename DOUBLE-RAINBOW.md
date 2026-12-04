@@ -130,7 +130,7 @@ Every knob was checked to change the sound (brightness, level, swell, tail or pi
 three were leveled by measured loudness (BS.1770, within 1 dB on a test phrase).
 
 **Built: the next four** (lore agreed; concepts `art/gemini/*_a.jpg`, Mote's marble redrawn as a jar stopper by
-`tools/art/fix_mote.py`). CZ-1 plays Casio's own tone data and has no settings to turn, so Murk is on PHASE, the same
+`tools/art/fix_mote.py`). CZ-1 plays whole tones and has no settings to turn, so Murk is on PHASE, the same
 phase distortion with real controls; her codex page tells the CZ's story.
 
 | Character | Engine | Line | Knobs (what they move) | Ledger hook |
@@ -147,8 +147,8 @@ phase distortion with real controls; her codex page tells the CZ's story.
 | BOG, a swamp toad | ANALOG: ACID (the TB-303 squelch) | Squelch is a love language. | SQUISH (cutoff), GOO (resonance), GULP (envelope amount, decay: the squelch, slowed 30 % on Josh's ear), GRIT (drive) | Jar four, the reed jar: the same four notes forever. |
 | HUSH, a barn owl who listens (a grooved listening face, a scope locket that shows the Line live) | ANALOG: PWM STR (a string machine) | Writes everything down. Says nothing. | DUSK, FLUTTER (detune), HOLLOW (oscillator mix), WINGS (attack, release) | She reads the Line like a page, and has read the torn-out pages. |
 | TUMBLER, a living brass key | FM6: DX TINE (the DX7 electric piano) | Opens anything. Asks no one. | BARK (mod level), CLANG (mod ratio), RING (mod decay), SHEEN (chorus) | The key to the room: the door has not locked since. |
-| GLINT, a magpie | CZ-1: Casio's own 64 tones | Takes the best part of everything. | TONE (A-1 .. H-8, a tone a detent, its name on the line), SHINE (chorus), GRIT (dist), SPACE (reverb) | Another collector in the hills. |
-| HERMIT, a hermit crab in a horn | PROPHET: Sequential's Iconic Brass | Lives in a horn. Plays it, too. | BLARE (cutoff), BITE (env amount), SWELL (attack), GROWL (resonance, vintage); they start where the program has them | Jar nine: something moved in. |
+| GLINT, a magpie | CZ-1: our own 16 tones (`tools/own_sounds.py`) | Takes the best part of everything. | TONE (A-1 .. B-8, a tone a detent, its name on the line), SHINE (chorus), GRIT (dist), SPACE (reverb) | Another collector in the hills. |
+| HERMIT, a hermit crab in a horn | PROPHET: his own brass program (`tools/own_sounds.py`) | Lives in a horn. Plays it, too. | BLARE (cutoff), BITE (env amount), SWELL (attack), GROWL (resonance, vintage); they start where the program has them | Jar nine: something moved in. |
 
 All twelve are leveled within 1.9 dB by measured loudness (the drums by their own measure), and each new character
 has a knob checked in `web/emu/dr_test.mjs` to move its setting and its sound. The art takes about 33 KB for twelve.
@@ -209,8 +209,8 @@ least, so the thirty spread wider: LOFI, VOICE, DRUM, PROPHET, CZ-1 and PHASE ea
 | DOZE, a sleepy snail whose shell is a gramophone horn | LOFI: WAVE LEAD, slow to start and slow to go | Slow. Gets there anyway. | WOW (a slow pitch sway), DUST (crush), TONE, SLEEPY (attack and release) | He sleeps in the horn, and it plays what he dreams. He was here first. |
 | KITE, a paper kite that snapped its string | VOICE: VOX LEAD, an airy oo | Goes where the wind says. | GUST (tremolo), BREEZE (breath), VOWEL (AH to OO), TAIL (release) | It hung at the Keeper's window to show the wind. Now it follows the Line. |
 | BRAMBLE, a hedgehog with a bottle-cap drum kit | DRUM: the 808 kit tuned up and cut short | Every spike a drumstick. | TINK (tune), RATTLE (decay), SPIKE (snap and tone), CRUNCH (drive) | His kit is made of what the Keeper threw out, a jar lid included. |
-| HOLLOW, the one jar that walked off empty | PROPHET: the factory FLUTES program, air in a bottle | Empty. For now. | BREATH (noise), RING (resonance), TONE (cutoff), SWELL (attack) | It has looked for a sound to keep ever since. The Keeper set a lid out for it. |
-| FLITTER, a bat with a tiny squeezebox | CZ-1: Casio's own ACCORDION | Upside down. Still in tune. | PUMP (tremolo: the bellows), REEDS (chorus), WIGGLE (vibrato), CAVE (reverb) | He woke in the rafters when the jars began to ring. |
+| HOLLOW, the one jar that walked off empty | PROPHET: his own flute program (`tools/own_sounds.py`), air in a bottle | Empty. For now. | BREATH (noise), RING (resonance), TONE (cutoff), SWELL (attack) | It has looked for a sound to keep ever since. The Keeper set a lid out for it. |
+| FLITTER, a bat with a tiny squeezebox | CZ-1: our own ACCORDION (`tools/own_sounds.py`) | Upside down. Still in tune. | PUMP (tremolo: the bellows), REEDS (chorus), WIGGLE (vibrato), CAVE (reverb) | He woke in the rafters when the jars began to ring. |
 | MOSSBACK, an old tortoise with a garden on his shell | PHASE: BRASS, slow to open | Older than the hills. Ask him. | MOSS (DCW), GROW (DCW envelope), AGE (detune), DEEP (sub) | He remembers the Line when it was still, and does not miss it. |
 
 Bramble is leveled like Tock (a kit, by its own measure). Hollow's SWELL also holds the breath at full while a key
@@ -471,7 +471,9 @@ knob cards for how much of each crystal.
 
 ## Sounds
 
-- **Melodee's factory patches stay,** including Sequential's 200 Prophet-5 programs. We will revisit them down the road.
+- **Melodee's factory patches stay, apart from two banks.** Casio's CZ-1 tones and Sequential's Prophet-5 programs came out in
+  December 2026, so The Firmware Hub could list Double Rainbow: Glint, Flitter, Hermit and Hollow play our own sounds
+  instead (`tools/own_sounds.py`), and the full Melodee has those as its CZ-1 and PROPHET presets.
 - Each character gets its own program, tuned to it and to its macro knobs.
 - Level every character by measured loudness, not by peak (Rainbow mode's lesson; spread under 4 dB).
 
@@ -502,8 +504,8 @@ biggest single thing in flash, and it is Josh's call whether Double Rainbow keep
 
 - **Space.** Melodee's app slot is 540,604 bytes, and Melodee already uses most of it. The build fails if less than
   10 KB would be left (that much stays free for Melodee's own updates). Measure before planning features.
-  Art and text will run out first: compress pictures (run-length) and keep strings short. Sequential's factory bank takes
-  about 31 KB and is the first thing to cut if we run short.
+  Art and text will run out first: compress pictures (run-length) and keep strings short. (Sequential's factory bank,
+  about 31 KB, came out in December 2026 along with Casio's 9 KB of CZ-1 tones: that room is free now.)
 - **Voices.** 16 shared units. A PROPHET voice costs 3 units and an FM6 voice 1. Chords on PROPHET plus a bass and drums
   will run short, so chord modes have to plan for it.
 - **Retired engines.** PHYS, TRIO and WHEEL are silent in Melodee. Don't plan sounds on them.
