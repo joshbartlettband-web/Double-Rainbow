@@ -4,7 +4,7 @@
 """Make the site (GitHub Pages):
 
   index.html                  redirect to the installer (the old URL keeps working)
-  firmware/melodee-VER.fwsc   the package (+ LICENSE, LICENSING.md, LICENSES/: the package holds
+  firmware/melodee-VER.fwsc   the package, also as firmware/double-rainbow.fwsc (the newest, at a link that stays) (+ LICENSE, LICENSING.md, LICENSES/: the package holds
                               JieLi SDK files under Apache-2.0, see LICENSING.md)
   webapp/installer/index.html index_pkg.html, self-contained (fm1pkg.js, fm1ota.js, metadata inlined)
   webapp/editor/index.html    editor.html (+ fukiai.ttf, FUKIAI-LICENSE.txt)
@@ -73,6 +73,7 @@ def main(pkg, version, out):
         old.unlink()
     (inst / "index.html").write_text(html, encoding="utf-8")
     shutil.copy(pkg, fw / name)
+    shutil.copy(pkg, fw / "double-rainbow.fwsc")   # (the same, at an address that stays put: for RemoteFM1 or m-flasher)
     for old in fw.glob("m-bootloader-*"):
         old.unlink()
     if mboot:
