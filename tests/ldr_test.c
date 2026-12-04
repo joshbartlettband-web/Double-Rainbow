@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MELODEE_ID "ota-FM-1_900"
+#define MELODEE_ID "ota-FM-1_696"
 #define MELODEE_OTA_DRYRUN 0
 
 static uint8_t nor[0x100000], *logical;

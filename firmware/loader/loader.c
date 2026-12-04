@@ -3,7 +3,7 @@
 /* Melodee update loader (device side). Runs from RAM, started by the SPL from
  * an update record, with interrupts off: USB is polled from the main loop.
  * It is a USB-MIDI device "Melodee Update" (1209:0002) that answers the
- * M-UPGRADE update protocol as "ota-FM-1_900" (hosts look for "ota-"), and
+ * M-UPGRADE update protocol as "ota-FM-1_696" (hosts look for "ota-"), and
  * writes the app area only (ldr_core.c). The UBOOT soft key works here too.
  * Single compilation unit. */
 #include <stdint.h>
@@ -12,7 +12,9 @@
 #define MELODEE_OTA 1
 #define MELODEE_OTA_DRYRUN 0
 #define MELODEE_USB_PID 0x0002
-#define MELODEE_ID "ota-FM-1_900"
+#ifndef MELODEE_ID                /* build.py passes "ota-" + its ID_PREFIX */
+#define MELODEE_ID "ota-FM-1_696"
+#endif
 #define RING_PUBLISH() __asm__ volatile("" ::: "memory")
 #include "fm1_time.h"
 #include "fm1_sys.h"

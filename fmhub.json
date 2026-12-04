@@ -1,0 +1,13 @@
+{
+  "what": "Thirty sounds got out of the Keeper's jars. Each is a character on a real engine (Prophet-5, FM, CZ-1, 808 and more) with four knobs, a codex, a beat and an arp. An ear trainer and 14 songs to learn, too. For ages ten and up, with the full Melodee underneath.",
+  "displayname": "Double Rainbow",
+  "kinds": [
+    "synth"
+  ],
+  "play": "https://joshbartlettband-web.github.io/Double-Rainbow/webapp/try/",
+  "editor": "https://joshbartlettband-web.github.io/Double-Rainbow/webapp/editor/",
+  "cheat": "https://joshbartlettband-web.github.io/Double-Rainbow/guide/",
+  "image": "landing/screen-splash.png",
+  "color": "#FFCE62",
+  "verify": "hub-0bfe95b8"
+}
