@@ -49,7 +49,8 @@ SDK_SHA256 = {
     "cfg/eq_cfg_hw.bin": "41167491bffed4651750719c973d2758adeb9021a5670d02d6a53c85ed80ea7d",
 }
 
-PRODUCT = "FM-1_900"                # package identity; release builds are FM-1_9XY[Z] (0.10: FM-1_9010, 0.11.1: FM-1_90111)
+ID_PREFIX = "FM-1_696"             # Double Rainbow's own identity; no other firmware on The Firmware Hub starts with it
+PRODUCT = ID_PREFIX                 # package identity; release builds add the version's digits (1.0: FM-1_69610, 1.0.1: FM-1_6961001)
 VERSION = None                      # MELODEE_VERSION for release builds (default: firmware/src/melodee.c)
 
 
@@ -153,7 +154,7 @@ def ldr_wrap(image):
 def build_loader():
     LDR.mkdir(parents=True, exist_ok=True)
     src = FW / "loader"
-    flags = [*CFLAGS, "-Ifirmware/hal", "-Ifirmware/src"]
+    flags = [*CFLAGS, "-Ifirmware/hal", "-Ifirmware/src", f'-DMELODEE_ID="ota-{ID_PREFIX}"']
     tc_all(("cc", "-c", src / "crt0_ldr.S", "-o", LDR / "crt0_ldr.o"),
            ("cc", *flags, "-c", src / "loader.c", "-o", LDR / "loader.o"))
     elf = LDR / "loader.elf"
@@ -338,15 +339,15 @@ def mmio_check():
 def main():
     global PRODUCT, VERSION
     ap = argparse.ArgumentParser()
-    ap.add_argument("--release", metavar="X.Y[.Z]", help="release build: identity FM-1_9XY[Z], version string vX.Y[.Z]")
+    ap.add_argument("--release", metavar="X.Y[.Z]", help="release build: identity FM-1_696XY[Z], version string vX.Y[.Z]")
     ap.add_argument("--sdk", type=Path, help="JieLi AC79 SDK checkout (default: $AC79_SDK)")
     a = ap.parse_args()
     name = "melodee.fwsc"
-    if a.release:                   # X one digit, Y one or two (0.10: FM-1_9010, apart from 1.0's FM-1_910),
+    if a.release:                   # X one digit, Y one or two (1.0: FM-1_69610, 1.10: FM-1_696110),
         m = re.fullmatch(r"(\d)\.(\d{1,2})(?:\.(\d))?(-[A-Za-z0-9]+)?", a.release)   # Z one (Y two with it)
         if not m:
             raise SystemExit(f"--release {a.release}: use X.Y[.Z] or X.Y[.Z]-suffix (X one digit, Y one or two, Z one)")
-        PRODUCT = "FM-1_9" + m[1] + (m[2].zfill(2) + m[3] if m[3] else m[2])
+        PRODUCT = ID_PREFIX + m[1] + (m[2].zfill(2) + m[3] if m[3] else m[2])
         VERSION = "v" + a.release.lower()      # e.g. v1.0, v1.1-rc1
         name = f"melodee-{a.release}.fwsc"
     fm1pkg_make.SDK = a.sdk

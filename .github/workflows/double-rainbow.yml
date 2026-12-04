@@ -1,6 +1,7 @@
 # Double Rainbow, built by GitHub and published to this fork's GitHub Pages site.
 #   firmware:  the FM-1 package (JieLi toolchain + three files of the AC79 SDK, cached after the first run)
 #   browser:   the same firmware compiled to WebAssembly (Double Rainbow in the browser), tested first
+#   release:   a GitHub release with the package, once for each version in VERSION (The Firmware Hub reads it)
 #   publish:   the site: / is the landing page (landing/), /webapp/installer/ flashes the FM-1, /webapp/editor/ is Melodee's web editor,
 #              /webapp/try/ runs it in the browser
 # Ported from Rainbow mode's rainbow.yml (joshbartlettband-web/felucca-rainbow). The browser version needs nothing from
@@ -25,7 +26,7 @@ concurrency:
 
 env:
   SDK_TAG: AC79NN_SDK_V1.2.1_2023-12-13   # the SDK version build.py was tested with
-  BUILD_TAG: dr                           # added to the version, so the menu shows this is our build (v0.13.1-dr)
+  BUILD_TAG: dr                           # added to the version, so the menu shows this is our build (v1.0-dr)
   EMSDK_VERSION: 3.1.74
 
 jobs:
@@ -33,6 +34,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       release: ${{ steps.ver.outputs.release }}
+      version: ${{ steps.ver.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -49,9 +51,12 @@ jobs:
       - name: Version
         id: ver
         run: |
-          v=$(sed -n 's/^#define MELODEE_VERSION "v\([^"]*\)".*/\1/p' firmware/src/melodee.c)
+          v=$(tr -d '[:space:]' < VERSION)                # Double Rainbow's version: change VERSION to release a new one
+          echo "$v" | grep -Eq '^[0-9]\.[0-9]{1,2}(\.[0-9])?$' || { echo "::error::VERSION is '$v'; use X.Y or X.Y.Z (X one digit, Y one or two, Z one)"; exit 1; }
+          m=$(sed -n 's/^#define MELODEE_VERSION "v\([^"]*\)".*/\1/p' firmware/src/melodee.c)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "release=$v-$BUILD_TAG" >> "$GITHUB_OUTPUT"
-          echo "Building Double Rainbow on Melodee $v ($v-$BUILD_TAG)"
+          echo "Building Double Rainbow $v on Melodee $m ($v-$BUILD_TAG)"
 
       - name: Restore the JieLi toolchain and SDK
         id: cache
@@ -105,7 +110,8 @@ jobs:
           rel="${{ steps.ver.outputs.release }}"
           ./build.sh --release "$rel" 2>&1 | tee build.log
           mkdir -p out
-          cp "build/melodee-$rel.fwsc" out/
+          cp "build/melodee-$rel.fwsc" "out/double-rainbow-${{ steps.ver.outputs.version }}.fwsc"
+          cp -r "build/release-$rel/LICENSES" build/release-$rel/LICENSE build/release-$rel/LICENSING.md out/
 
       - name: How full the app slot is
         run: |
@@ -135,6 +141,41 @@ jobs:
           name: firmware
           path: out
           if-no-files-found: error
+
+  release:
+    needs: firmware
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write                     # to make the tag and the release
+    steps:
+      - name: Get the firmware
+        uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: fw
+
+      - name: Release it, if this version has none yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ needs.firmware.outputs.version }}
+        run: |
+          tag="v$VER"
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$tag is already released; change VERSION to make a new one"
+            exit 0
+          fi
+          cd fw
+          pkg="double-rainbow-$VER.fwsc"
+          sha256sum "$pkg" > SHA256SUMS
+          zip -qr "double-rainbow-$VER-licenses.zip" LICENSE LICENSING.md LICENSES
+          cat > notes.md <<NOTES
+          Double Rainbow $VER for the M-VAVE FM-1. The easy way in is the installer: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/webapp/installer/ (it backs up your FM-1 first). RemoteFM1 and m-flasher can take the .fwsc below.
+
+          Built on Melodee by keremimo, which is built on Felucca by Leo Kuroshita (Hügelton Instruments). The package also holds three files from JieLi's AC79 SDK (Apache-2.0); the licences are in the zip.
+          NOTES
+          gh release create "$tag" "$pkg" SHA256SUMS "double-rainbow-$VER-licenses.zip" -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Double Rainbow $VER" --notes-file notes.md
 
   browser:
     runs-on: ubuntu-24.04
@@ -231,8 +272,9 @@ jobs:
       - name: Make the site
         run: |
           rel="${{ needs.firmware.outputs.release }}"
-          if [ -n "$rel" ] && [ -f "fw/melodee-$rel.fwsc" ]; then
-            python3 web/make_site.py "fw/melodee-$rel.fwsc" "$rel" site
+          pkg="fw/double-rainbow-${{ needs.firmware.outputs.version }}.fwsc"
+          if [ -n "$rel" ] && [ -f "$pkg" ]; then
+            python3 web/make_site.py "$pkg" "$rel" site
           else
             echo "::warning::No firmware this run; publishing the browser version only (no installer)"
           fi

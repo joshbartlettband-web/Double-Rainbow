@@ -43,11 +43,14 @@ On Linux x86-64 the toolchain runs natively and Docker is not needed.
 `JIELI_TOOLCHAIN` and `AC79_SDK` override the default locations
 (`~/.jieli/toolchain`, `~/fw-AC79_AIoT_SDK`).
 
-`./build.sh --release 0.11.1` makes a release build: the package identity becomes `FM-1_90111`
-(`FM-1_9` and the version's digits; X.Y without a patch number: 0.11 is `FM-1_9011`) and the version
-string `v0.11.1`; the package is `build/melodee-0.11.1.fwsc`, and `build/release-0.11.1/` holds what a
-release ships: the package, the app (`melodee-0.11.1-app.bin`), `SHA256SUMS`, `LICENSE`, `LICENSING.md` and
-`LICENSES/` (the package contains Apache-2.0 SDK files, so the licence texts travel with it).
+`./build.sh --release 1.0.1-dr` makes a release build: the package identity becomes `FM-1_6961001`
+(`FM-1_696` and the version's digits; X.Y without a patch number: 1.0 is `FM-1_69610`) and the version
+string `v1.0.1-dr`; the package is `build/melodee-1.0.1-dr.fwsc`, and `build/release-1.0.1-dr/` holds what a
+release ships: the package, the app (`melodee-1.0.1-dr-app.bin`), `SHA256SUMS`, `LICENSE`, `LICENSING.md` and
+`LICENSES/` (the package contains Apache-2.0 SDK files, so the licence texts travel with it). The GitHub
+workflow does this with the number in `VERSION`, names the package `double-rainbow-1.0.1.fwsc` and releases it.
+A plain `./build.sh` is `FM-1_696`. (Melodee's own builds are `FM-1_9...`; Double Rainbow keeps its own number so
+The Firmware Hub can tell the two apart.)
 
 Build options (environment, `0` or `1`; defaults in `firmware/src/melodee.c`, `core.h` and `icons.c`):
 

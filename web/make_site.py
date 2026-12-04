@@ -4,7 +4,7 @@
 """Make the site (GitHub Pages):
 
   index.html                  redirect to the installer (the old URL keeps working)
-  firmware/melodee-VER.fwsc   the package, also as firmware/double-rainbow.fwsc (the newest, at a link that stays) (+ LICENSE, LICENSING.md, LICENSES/: the package holds
+  firmware/double-rainbow-VER.fwsc  the package, also as firmware/double-rainbow.fwsc (the newest, at a link that stays) (+ LICENSE, LICENSING.md, LICENSES/: the package holds
                               JieLi SDK files under Apache-2.0, see LICENSING.md)
   webapp/installer/index.html index_pkg.html, self-contained (fm1pkg.js, fm1ota.js, metadata inlined)
   webapp/editor/index.html    editor.html (+ fukiai.ttf, FUKIAI-LICENSE.txt)
@@ -12,10 +12,10 @@
                               firmware (its SHA-256 in the installer's metadata)
   src/                        not touched
 
-  web/make_site.py build/melodee-X.Y.fwsc X.Y OUT_DIR
+  web/make_site.py double-rainbow-X.Y.fwsc X.Y-dr OUT_DIR
 
 The package must be one made by tools/fm1pkg_make.py (Melodee's own loader, no vendor files).
-Its identity (FM-1_9xx, FM-1_9xxx from 0.10, FM-1_9xxxx for X.Y.Z) is read from the package; the device
+Its identity (FM-1_696 and the version's digits: 1.0 is FM-1_69610) is read from the package; the device
 must report it after the install.
 """
 import hashlib
@@ -43,8 +43,8 @@ def main(pkg, version, out):
     pkg, out = Path(pkg), Path(out)
     raw = pkg.read_bytes()
     product = product_of(raw)
-    if not re.fullmatch(r"FM-1_9\d{2,4}", product):
-        raise SystemExit(f"{pkg}: identity {product!r} is not a Melodee package (FM-1_9 and two to four digits)")
+    if not re.fullmatch(r"FM-1_696\d{0,4}", product):
+        raise SystemExit(f"{pkg}: identity {product!r} is not a Double Rainbow package (FM-1_696 and up to four digits)")
     if b"FELUCCA-LOADER-1" not in raw:              # Melodee loader marker: never publish a package with vendor files
         raise SystemExit(f"{pkg}: no Melodee loader in it; the site ships only fm1pkg_make.py packages "
                          "(a package patched from an official one carries vendor files)")
@@ -52,7 +52,7 @@ def main(pkg, version, out):
     lib = strip_module((HERE / "fm1pkg.js").read_text(encoding="utf-8")) + "\n" + \
         strip_module((HERE / "fm1ota.js").read_text(encoding="utf-8")) + "\n" + \
         strip_module((HERE / "fm1backup.js").read_text(encoding="utf-8"))
-    name = f"melodee-{re.sub(r'[^A-Za-z0-9.-]', '-', version)}.fwsc"
+    name = f"double-rainbow-{re.sub(r'[^A-Za-z0-9.-]', '-', version)}.fwsc"
     meta = {"version": version, "product": product, "pkg": "../../firmware/" + name}
     mboot = sorted((HERE / "m-bootloader").glob("fm1-uboot-*.fwsc"))
     if mboot:                                      # m-bootloader: the newest, if it is the bootloader's own package
@@ -69,7 +69,7 @@ def main(pkg, version, out):
     inst, ed, fw = out / "webapp" / "installer", out / "webapp" / "editor", out / "firmware"
     for d in (inst, ed, fw):
         d.mkdir(parents=True, exist_ok=True)
-    for old in fw.glob("melodee-*.fwsc"):          # one package: the current one
+    for old in [*fw.glob("melodee-*.fwsc"), *fw.glob("double-rainbow-*.fwsc")]:   # one package: the current one
         old.unlink()
     (inst / "index.html").write_text(html, encoding="utf-8")
     shutil.copy(pkg, fw / name)

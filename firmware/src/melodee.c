@@ -27,7 +27,7 @@
 #define MELODEE_UART 1           /* TRS MIDI IN on UART1 / PH8 */
 #endif
 #ifndef MELODEE_ID
-#define MELODEE_ID "FM-1_900"    /* package identity (build.py: the .fwsc marker string) */
+#define MELODEE_ID "FM-1_696"    /* package identity (build.py: the .fwsc marker string) */
 #endif
 #ifndef MELODEE_VERSION
 #define MELODEE_VERSION "v0.13.1" /* shown in the menu, the console and the editor; build.py --release X.Y[.Z] */
