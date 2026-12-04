@@ -1,4 +1,6 @@
 > Melodee's own README, kept as keremimo wrote it for Melodee 0.13.1. Double Rainbow's is [README.md](README.md).
+> One difference: Double Rainbow leaves out Casio's CZ-1 tones and Sequential's Prophet-5 programs, which this README
+> describes. Its CZ-1 and PROPHET presets are its own (`tools/own_sounds.py`).
 
 # Melodee
 

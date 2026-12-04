@@ -69,10 +69,12 @@ async function prophetTests(){
   const m=E.makeMockDevice(),input=[...m.access.inputs.values()][0],output=[...m.access.outputs.values()][0],link=new E.Link(d=>output.send(d),{timeout:500});input.onmidimessage=e=>link.receive(e.data);const rq=(r,o)=>link.request(r,o),info=E.parse[E.CMD.INFO](await rq(E.req.info()));
   ok(info.prophet&&info.native[19]===128&&info.namespace.general===16&&info.namespace[12]===17&&info.namespace[15]===18&&info.namespace[19]===20,"Prophet: stable engine/collection capability identifiers");
   const defaultPool=await E.nativeBank.list(rq,19);
-  ok(defaultPool.slots.length===128&&defaultPool.slots.every(s=>s.used)&&defaultPool.slots[0].name==="It's a Prophet 5","Prophet: official default collection is available before any import");
+  ok(defaultPool.slots.length===128&&defaultPool.slots.every((s,i)=>s.used===(i<3))&&defaultPool.slots[0].name==="VESPER","Prophet: the default collection (Double Rainbow's own three, the rest empty) is there before any import");
   const defaultFirst=await E.nativeBank.get(rq,info,19,0);
-  const official=E.P5.read(new Uint8Array(readFileSync(join(HERE,"../assets/prophet5-factory/prophet5-v1.03.syx")))).voices;
-  ok(eq(defaultFirst.p5,official[0].raw),"Prophet: default first patch matches Sequential's original bytes");
+  const P5_OWN_VESPER=Array.from(py(`import sys; sys.path.insert(0, "tools")
+import own_sounds
+sys.stdout.buffer.write(own_sounds.p5_programs()[0][1])`));
+  ok(E.P5.name(defaultFirst.p5)==="VESPER"&&eq(defaultFirst.p5.slice(0,133),P5_OWN_VESPER),"Prophet: default first patch is Double Rainbow's own VESPER (tools/own_sounds.py), byte for byte");
   await rq(E.req.track(2));const pt=E.p5LibraryPatch({name:E.P5.name(b),raw:b},info);pt.p[34]=77;await E.auditionPatch(rq,info,pt);const captured=(await E.capturePatch(rq,info,"CAPTURED")).patch;
   ok(eq(captured.p5,b)&&m.state.tracks[2].engine===19&&m.state.tracks[2].p[34]===77,"Prophet: audition and capture target selected track and retain effects");
   const ctx={keys:Array.from({length:92},(_,i)=>`P${i}`),engines:info.engines,pe0:84};const file=E.libraryFile("library",[pt],ctx),back=E.readLibraryFile(JSON.parse(JSON.stringify(file)),ctx).patches[0];ok(eq(back.p5,b),"Prophet: librarian JSON retains every native byte and metadata");
@@ -1291,7 +1293,7 @@ sys.stdout.buffer.write(b"".join(raw[i * 48:i * 48 + 47] for i in range(20)) + r
   const product = py(`import sys; sys.path.insert(0, "tools")
 from fm1_install import product_of
 print(product_of(open(sys.argv[1], "rb").read()), end="")`, pkg).toString();
-  ok(/^FM-1_9\d{2,4}$/.test(productOf(raw)) && productOf(raw) === product,
+  ok(/^FM-1_696\d{0,4}$/.test(productOf(raw)) && productOf(raw) === product,
     "fm1pkg.js productOf == Python (development and release identities)");
 }
 

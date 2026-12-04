@@ -3,7 +3,7 @@
  * filter characters. Stored engine ID 19 is independent of legacy ANALOG.
  * MELODEE_PROPHET_PROTOTYPE additionally aliases ID 0 for measurement rigs. */
 #include "prophet_patch.c"
-#include "melodee_prophet_factory.h"   /* Sequential's 200 v1.03 programs (tools/gen_prophet_factory.py) */
+#include "melodee_prophet_factory.h"   /* Double Rainbow's own programs (tools/gen_prophet_factory.py) */
 #define P5_POLY 5u
 typedef struct { int32_t value; uint8_t stage; } p5_env_t;
 typedef struct {
@@ -506,8 +506,8 @@ static void p5_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, const vm
     run(s,p,out,n,m,&c);
 }
 
-/* INIT, then Sequential's factory programs in their order (111..588 on the
- * Prophet: preset k is program k-1 of the v1.03 bank). Dry, as the Prophet. */
+/* INIT, then Double Rainbow's own programs in their order (tools/own_sounds.py: VESPER, HERMIT, HOLLOW).
+ * Dry, as the Prophet. */
 #define P5_FACTORY_PRESET(n) {n,{0,0,0,0,0,0,0,0},{0,0,127,0},0,0,FX(0,0,0,0),PAT(1)},
 static const preset_t P5_TEST_PRESETS[] = {
     {"INIT PROPHET",{0,0,0,0,0,0,0,0},{0,0,127,0},0,0,FX(0,0,0,0),PAT(1)},

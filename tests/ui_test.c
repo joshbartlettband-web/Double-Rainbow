@@ -2354,9 +2354,10 @@ static int test_cz1_factory(void)
     ui_power_on();
     stop_transport();
     tr = song.sel % NTRK;
-    bad += check("CZ-1 PRESETS: INIT TONE, then Casio's 64 CZ-1 tones", e->npresets == 65u && CZ_FACTORY_N == 64u &&
-                 str_eq(e->presets[1].name, "BRASS 1") && str_eq(e->presets[64].name, "TYPHOON"));
-    for (i = 1; i <= 64u; i++) {
+    bad += check("CZ-1 PRESETS: INIT TONE, then Double Rainbow's own 16 tones", e->npresets == 17u && CZ_FACTORY_N == 16u &&
+                 str_eq(e->presets[1].name, "BRASS") && str_eq(e->presets[7].name, "ACCORDION") &&
+                 str_eq(e->presets[16].name, "HARP"));
+    for (i = 1; i <= CZ_FACTORY_N; i++) {
         set_engine_of(TSEL, ENGI_CZ);
         apply_preset_to(TSEL, i);
         ok &= TSEL->preset == i && TSEL->p[P_E0] == (int16_t)((i - 1u) / 16u) && TSEL->p[P_E1] == (int16_t)((i - 1u) % 16u + 1u) &&
@@ -2365,32 +2366,32 @@ static int test_cz1_factory(void)
         ok &= !memcmp(cz_patch[tr].raw, CZ_FACTORY[i - 1u], CZ_BYTES);
     }
     bad += check("CZ-1 each factory preset loads its native tone and shows its BANK / PTCH", ok);
-    bad += check("CZ-1 factory tones keep the CZ-1's own LCD names",
-                 !memcmp(CZ_FACTORY[0] + 128, "    BRASS 1     ", 16) && !memcmp(CZ_FACTORY[45] + 128, "AFRO-PERCUSSION ", 16));
+    bad += check("CZ-1 built-in tones carry their names as LCD names",
+                 !memcmp(CZ_FACTORY[0] + 128, "BRASS           ", 16) && !memcmp(CZ_FACTORY[6] + 128, "ACCORDION       ", 16));
     apply_preset_to(TSEL, 0);
     bad += check("CZ-1 INIT TONE is still the init voice", !memcmp(cz_patch[tr].raw + 128, "INIT", 4) && TSEL->p[P_E1] == 0);
     ok = 1;
     for (n = 0; n < 8u; n++) {
         cz_bank_import(n, 0, 0);
         b = cz_bank_load(n);
-        ok &= !cz_bank_saved && b->used == (n < 4u ? 0xFFFFu : 0u);
-        for (i = 0; n < 4u && i < 16u; i++) ok &= !memcmp(b->tone[i].raw, CZ_FACTORY[n * 16u + i], CZ_BYTES);
+        ok &= !cz_bank_saved && b->used == (n < 1u ? 0xFFFFu : 0u);
+        for (i = 0; n < 1u && i < 16u; i++) ok &= !memcmp(b->tone[i].raw, CZ_FACTORY[n * 16u + i], CZ_BYTES);
     }
-    b = cz_bank_load(1);
-    bad += check("CZ-1 never-saved BANK A..D hold Casio's A-1 .. H-8, E..H empty", ok && !memcmp(b->name, "CZ-1 C1-D8", 10));
+    b = cz_bank_load(0);
+    bad += check("CZ-1 never-saved BANK A holds the 16 built-in tones, B..H empty", ok && !memcmp(b->name, "BANK A", 6));
     cz_bank_boot();                                      /* (power-on: persist_boot -> up_boot) */
     set_engine_of(TSEL, ENGI_CZ);
     TSEL->p[P_E0] = 2; TSEL->p[P_E1] = 7; frame();
     bad += check("CZ-1 retired BANK / PTCH values cannot replace the current tone",
                  !memcmp(cz_patch[tr].raw + 128,"INIT",4));
     cz_bank_empty(&mine, 0);
-    memcpy(mine.tone[0].raw, CZ_FACTORY[63], CZ_BYTES); mine.used = 1u;
+    memcpy(mine.tone[0].raw, CZ_FACTORY[15], CZ_BYTES); mine.used = 1u;
     cz_bank_import(0, (const uint8_t *)&mine, sizeof mine);
     b = cz_bank_load(0);
-    ok = cz_bank_saved && b->used == 1u && !memcmp(b->tone[0].raw, CZ_FACTORY[63], CZ_BYTES);
+    ok = cz_bank_saved && b->used == 1u && !memcmp(b->tone[0].raw, CZ_FACTORY[15], CZ_BYTES);
     bad += check("CZ-1 a saved BANK A wins over the factory one", ok);
     cz_bank_import(0, 0, 0);
-    bad += check("CZ-1 a restore without BANK A brings Casio's back", cz_bank_load(0)->used == 0xFFFFu && !cz_bank_saved);
+    bad += check("CZ-1 a restore without BANK A brings the built-in tones back", cz_bank_load(0)->used == 0xFFFFu && !cz_bank_saved);
     return bad;
 }
 
@@ -3980,23 +3981,23 @@ static int test_home_notes(void)
 static int test_prophet_pages(void)
 {
     ui_power_on();set_engine_of(TSEL,ENGI_PROPHET);int bad=0,visible=0;
-    bad+=check("selecting Prophet starts on native P001 with its original factory bytes",TSEL->user_native&&TSEL->user==1u&&!memcmp(p5_patch_of(TSEL),&P5_FACTORY[0],sizeof(p5_patch_t)));
+    bad+=check("selecting Prophet starts on native P001 with its built-in program's bytes",TSEL->user_native&&TSEL->user==1u&&!memcmp(p5_patch_of(TSEL),&P5_FACTORY[0],sizeof(p5_patch_t)));
     int factory=ENGINES[ENGI_PROPHET]->npresets==P5_FACTORY_N+1u;
     for(uint32_t k=1;k<=P5_FACTORY_N;k++){
         apply_preset_to(TSEL,k);char name[21];p5_patch_name(name,&P5_FACTORY[k-1u]);
         factory &= TSEL->preset==k&&!TSEL->user&&!memcmp(p5_patch_of(TSEL),&P5_FACTORY[k-1u],sizeof(p5_patch_t))&&
                    !strcmp(ENGINES[ENGI_PROPHET]->presets[k].name,name)&&!TSEL->p[P_DIST]&&!TSEL->p[P_REV];
     }
-    bad+=check("all 200 Sequential programs are dry factory presets with exact native bytes, whatever the user bank holds",factory);
+    bad+=check("Double Rainbow's own programs are dry built-in presets with exact native bytes, whatever the user bank holds",factory);
     apply_preset_to(TSEL,0);
     for(uint32_t i=0;i<NPAGES;i++)if(PAGES[i].scope==SC_P5||PAGES[i].scope==SC_P5STORE)visible+=page_visible(i);
     bad+=check("Prophet exposes all sixteen native editing and store pages",visible==16);
     go_title("P5 OSC A");p5_patch_t before=*p5_patch_of(TSEL);turn(EN_K1,1);before.raw[P5_FREQ_A]++;
     bad+=check("native oscillator knob changes its field and preserves opaque bytes",!memcmp(&before,p5_patch_of(TSEL),sizeof before));
-    go_title("P5 STORE");p5_store_slot=128;turn(EN_K2,1);
+    go_title("P5 STORE");p5_store_slot=2;turn(EN_K2,1);
     bad+=check("native STORE waits for OCT+ before opening NAME",!name_on()&&act_col()==2);
-    press(B_OCTUP);bad+=check("default P128 asks before overwriting its factory patch",ui.confirm==CF_OVR_USER&&!name_on());
-    press(B_OCTUP);bad+=check("confirmed STORE opens native slot 128 naming",name_on()&&nm.slot==127&&name_limit()==20);
+    press(B_OCTUP);bad+=check("default P002 (Hermit's) asks before overwriting its built-in program",ui.confirm==CF_OVR_USER&&!name_on());
+    press(B_OCTUP);bad+=check("confirmed STORE opens native slot 2 naming",name_on()&&nm.slot==1&&name_limit()==20);
     nm.len=nm.cur=0;nm.s[0]=0;for(uint32_t k=0;k<20;k++){nm_insert((char)('A'+k));nm.cur++;}
     bad+=check("native NAME holds twenty characters and refuses a twenty-first",nm.len==20&&!nm_insert('Z')&&nm.s[20]==0);
     name_close();go_title("P5 STORE");p5_patch_of(TSEL)->raw[97]=255;turn(EN_K4,1);press(B_OCTUP);

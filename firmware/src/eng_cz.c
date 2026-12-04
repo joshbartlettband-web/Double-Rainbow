@@ -2,9 +2,9 @@
 /* CZ-1 is a separate engine: native Casio tone data, never PHASE knob conversion.
  * Envelope state and note reset utilities are shared with the phase family. */
 #include "cz_native.c"
-#include "melodee_cz1.h"            /* Casio's 64 CZ-1 preset tones (tools/gen_cz1_factory.py) */
-/* A factory preset: Casio's tone at its BANK A..D / PTCH 1..16 (the CZ-1's A-1 .. H-8, as the default
- * banks hold them, cz_bank.c), INIT TONE the init voice. Restored and imported tones bypass this hook */
+#include "melodee_cz1.h"            /* Double Rainbow's own 16 CZ-1 tones (tools/gen_cz1_factory.py) */
+/* A built-in preset: the tone at its BANK A / PTCH 1..16 (as the default bank holds them, cz_bank.c),
+ * INIT TONE the init voice. Restored and imported tones bypass this hook */
 static void cz_factory_loaded(track_t *t)
 {
     uint32_t k = (uint32_t)t->p[P_E0] * 16u + (uint32_t)t->p[P_E1] - 1u;
@@ -43,7 +43,7 @@ static int cz_native_done(track_t *t, voice_t *v)
     {n, {bank, ptch, 0, 0, 0, 0, 0, CZ_NATIVE}, {0, 70, 127, 60}, 0, 0, FX(0, 0, 0, 0), PAT(pat)},
 static const preset_t CZ_PRESETS[] = {
     {"INIT TONE", {0, 0, 0, 0, 0, 0, 0, CZ_NATIVE}, {0, 70, 127, 60}, 0, 0, FX(0, 0, 0, 0), PAT(1)},
-    CZ_FACTORY_PRESETS(CZ_FACTORY_PRESET)   /* Casio's, dry as the CZ-1 (no effects) */
+    CZ_FACTORY_PRESETS(CZ_FACTORY_PRESET)   /* Double Rainbow's own, dry as the CZ-1 (no effects) */
 };
 static const engine_t ENG_CZ = {
     .name = "CZ-1", .page_title = {"CZ-1", "TONE"},

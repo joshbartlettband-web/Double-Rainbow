@@ -16,13 +16,15 @@ static uint8_t p5_cached=255;
 static p5_bank_t p5_host[5] __attribute__((section(".pool")));
 #endif
 static uint32_t p5_bank_mask(uint32_t bank) { return (1u<<(bank==4u?24u:26u))-1u; }
-/* Missing storage starts with Sequential's actual programs. A valid saved
- * bank always wins, including intentionally empty slots; no boot-time writes. */
+/* Missing storage starts with Double Rainbow's own programs in the first slots (tools/own_sounds.py), the rest
+ * empty. A valid saved bank always wins, including intentionally empty slots; no boot-time writes. */
 static void p5_bank_defaults(p5_bank_t *b,uint32_t bank)
 {
-    memset(b,0,sizeof *b);b->magic=P5_BANK_MAGIC;b->used=p5_bank_mask(bank);
-    uint32_t count=bank==4u?24u:P5_BANK_SLOTS;
-    memcpy(b->patch,P5_FACTORY+bank*P5_BANK_SLOTS,count*sizeof(p5_patch_t));
+    uint32_t first=bank*P5_BANK_SLOTS,count=bank==4u?24u:P5_BANK_SLOTS;
+    memset(b,0,sizeof *b);b->magic=P5_BANK_MAGIC;
+    count=first>=P5_FACTORY_N?0u:P5_FACTORY_N-first<count?P5_FACTORY_N-first:count;
+    b->used=count?((1u<<count)-1u)&p5_bank_mask(bank):0u;
+    if(count)memcpy(b->patch,P5_FACTORY+first,count*sizeof(p5_patch_t));
 }
 static int p5_bank_valid(const p5_bank_t *b,uint32_t bank)
 {

@@ -235,9 +235,9 @@ static const dr_char_t DR_CAST[DR_NCHAR] = {
         {"ZAP", "PITCH|SWEEP", 0, {{DR_TP, P_E0 + 4, 0, 80}}},
         {"CHIRP", "ARP", 0, {{DR_TP, P_E0 + 6, 0, 3}}},
     }, {255, 120, 120}},                                        /* his grin */
-    /* MURK: PHASE, Casio's phase distortion (the CZ-1 engine plays Casio's own tone data and has no settings to
-     * turn), from its STRING: a sine read unevenly bends into brighter waves. BEND is how far (DCW), SWELL how
-     * much each note's bend rises and falls, TIDE steps through the eight waves (SAW SQR PLS DSIN SPLS, then the
+    /* MURK: PHASE, Casio's phase distortion (the CZ-1 engine plays whole tones and has no settings to turn), from
+     * its STRING: a sine read unevenly bends into brighter waves. BEND is how far (DCW), SWELL how much each note's
+     * bend rises and falls, TIDE steps through the eight waves (SAW SQR PLS DSIN SPLS, then the
      * CZ's watery resonant three: RSAW RTRI RTRP), DEPTH the sub below.
      * {WAVE WAVE2 DCW ENV | DTN LINE SUB EG} */
     {"MURK", "PHASE", "Bends the light. Bends the rules.", ENGI_PHASE, 2, DR_E_KEEP, {60, 96, 104, 90}, 96, 40, 70, {
@@ -273,19 +273,19 @@ static const dr_char_t DR_CAST[DR_NCHAR] = {
         {"RING", "MOD|DECAY", 50, {{DR_TP, P_E0 + 4, -40, 40}}},
         {"SHEEN", "CHORUS", 40, {{DR_TP, P_CHOR, 0, 110}}},
     }, {230, 190, 90}},                                         /* his brass */
-    /* GLINT: the CZ-1, Casio's own 64 factory tones played from their own data (the engine has no settings to
-     * turn: it is the real tones). TONE picks one (A-1 .. H-8, its name on the line), the rest are the track's
-     * effects: SHINE the chorus, GRIT the distortion, SPACE the reverb. */
+    /* GLINT: the CZ-1 and Double Rainbow's own 16 tones for it (tools/own_sounds.py; the engine has no settings
+     * to turn, a tone is all of it). TONE picks one (its name on the line), the rest are the track's effects:
+     * SHINE the chorus, GRIT the distortion, SPACE the reverb. */
     {"GLINT", "CZ-1", "Takes the best part of everything.", ENGI_CZ, 1, DR_E_KEEP, {0, 0, 0, 0}, 94, 30, 40, {
-        {"TONE", "CASIO|TONES", 1, {{DR_PRESET, 0, 1, 64}}},
+        {"TONE", "CZ-1|TONES", 1, {{DR_PRESET, 0, 1, 16}}},
         {"SHINE", "CHORUS", 28, {{DR_TP, P_CHOR, 0, 110}}},
         {"GRIT", "DIST", 0, {{DR_TP, P_DIST, 0, 80}}},
         {"SPACE", "REVERB", 36, {{DR_TP, P_REV, 0, 110}}},
     }, {120, 200, 230}},                                        /* her sheen */
-    /* HERMIT: Sequential's own Iconic Brass (factory program 130), two saws through the filter, the envelope
+    /* HERMIT: his own brass (tools/own_sounds.py, PROPHET program 2), two saws through the filter, the envelope
      * opening it like a breath. The knobs start where the program has them: BLARE the cutoff, BITE the envelope
      * amount, SWELL the filter's attack, GROWL the resonance and the vintage drift. */
-    {"HERMIT", "PROPHET", "Lives in a horn. Plays it, too.", ENGI_PROPHET, 130, DR_E_KEEP, {0, 0, 0, 0}, 116, 20, 36, {
+    {"HERMIT", "PROPHET", "Lives in a horn. Plays it, too.", ENGI_PROPHET, 2, DR_E_KEEP, {0, 0, 0, 0}, 116, 20, 36, {
         {"BLARE", "CUTOFF", 26, {{DR_P5, P5_CUTOFF, 10, 88}}},
         {"BITE", "ENV AMT", 68, {{DR_P5, P5_ENV_FILTER, 40, 127}}},
         {"SWELL", "ATTACK", 34, {{DR_P5, P5_ATTACK_FILTER, 0, 100}, {DR_P5, P5_ATTACK_AMP, 0, 50}}},
@@ -424,20 +424,20 @@ static const dr_char_t DR_CAST[DR_NCHAR] = {
         {"SPIKE", "SNAP|TONE", 60, {{DR_TP, P_E0 + 4, 20, 120}, {DR_TP, P_E0 + 2, 40, 110}}},
         {"CRUNCH", "DRIVE", 30, {{DR_TP, P_E0 + 7, 0, 100}}},
     }, {0, 0, 0}},
-    /* HOLLOW: the Prophet-5's factory FLUTES (program 163): a soft wave and a breath of noise through the filter, as
-     * air rings in a bottle. BREATH is the noise, RING the resonance (the jar singing back), TONE the cutoff, SWELL
+    /* HOLLOW: his own flute (tools/own_sounds.py, PROPHET program 3): a soft wave and a breath of noise through the
+     * filter, as air rings in a bottle. BREATH is the noise, RING the resonance (the jar singing back), TONE the cutoff, SWELL
      * the attack. */
-    {"HOLLOW", "PROPHET", "Empty. For now.", ENGI_PROPHET, 163, DR_E_KEEP, {0, 0, 0, 0}, 127, 20, 60, {
+    {"HOLLOW", "PROPHET", "Empty. For now.", ENGI_PROPHET, 3, DR_E_KEEP, {0, 0, 0, 0}, 127, 20, 60, {
         {"BREATH", "NOISE", 30, {{DR_P5, P5_NOISE, 0, 90}}},
         {"RING", "RESO", 30, {{DR_P5, P5_RESONANCE, 0, 100}}},
         {"TONE", "CUTOFF", 50, {{DR_P5, P5_CUTOFF, 20, 100}}},
         {"SWELL", "ATTACK", 10, {{DR_P5, P5_ATTACK_AMP, 0, 90}, {DR_P5, P5_ATTACK_FILTER, 0, 90},
                                  {DR_P5, P5_SUSTAIN_AMP, 127, 100}}},   /* (held: full, as a breath is) */
     }, {250, 200, 104}},                                        /* its eyes */
-    /* FLITTER: the CZ-1's own ACCORDION (tone 37, D-5), Casio's data as it was. The engine has nothing to turn, so the
-     * knobs are the bellows and the room: PUMP works the bellows (tremolo), REEDS spreads them (chorus), WIGGLE a
+    /* FLITTER: the CZ-1 playing Double Rainbow's own ACCORDION (tone 7, tools/own_sounds.py). The engine has nothing
+     * to turn, so the knobs are the bellows and the room: PUMP works the bellows (tremolo), REEDS spreads them (chorus), WIGGLE a
      * vibrato, CAVE the reverb (the rafters). */
-    {"FLITTER", "CZ-1", "Upside down. Still in tune.", ENGI_CZ, 37, DR_E_KEEP, {0, 0, 0, 0}, 111, 50, 40, {
+    {"FLITTER", "CZ-1", "Upside down. Still in tune.", ENGI_CZ, 7, DR_E_KEEP, {0, 0, 0, 0}, 111, 50, 40, {
         {"PUMP", "LFO|TO LEVEL", 30, {{DR_TP, P_LD_AMP, 0, 50}, {DR_TP, P_LRATE, 50, 80}}},
         {"REEDS", "CHORUS", 50, {{DR_TP, P_CHOR, 0, 120}}},
         {"WIGGLE", "VIBRATO", 20, {{DR_TP, P_LD_PIT, 0, 2}}},
@@ -1558,7 +1558,7 @@ static void dr_draw_cards(void)
         } else {
             char s[8];
             const dr_route_t *pr = &c->m[i].r[0];
-            if (pr->kind == DR_PRESET) {                 /* the tone: A-1 .. H-8, as the CZ-1 numbers them */
+            if (pr->kind == DR_PRESET) {                 /* the tone: A-1 .. B-8, as the CZ-1 numbers tones */
                 s[0] = (char)('A' + (v - 1) / 8);
                 s[1] = '-';
                 s[2] = (char)('1' + (v - 1) % 8);

@@ -8,12 +8,12 @@ int main(int argc,char **argv)
 {
     int bad=0;reset();up_boot();p5_patch_t p,q;
     uint32_t default_erases=erases;int defaults=1;
-    for(uint32_t slot=0;slot<128u;slot++)defaults &= !p5_user_get(slot,&q)&&!memcmp(&q,&P5_FACTORY[slot],sizeof q);
-    bad+=check("fresh storage exposes all 128 exact Sequential defaults without erasing flash",defaults&&erases==default_erases);
-    bad+=check("first default is the actual It's a Prophet 5 native program",!p5_user_get(0,&q)&&!memcmp(q.raw+P5_NAME,"It's a Prophet 5",15)&&q.model==0x32&&q.command==2);
+    for(uint32_t slot=0;slot<128u;slot++)defaults &= slot<P5_FACTORY_N ? !p5_user_get(slot,&q)&&!memcmp(&q,&P5_FACTORY[slot],sizeof q) : !p5_user_used(slot);
+    bad+=check("fresh storage holds Double Rainbow's own programs first, the rest empty, without erasing flash",defaults&&erases==default_erases);
+    bad+=check("first default is Vesper's own program",!p5_user_get(0,&q)&&!memcmp(q.raw+P5_NAME,"VESPER",6)&&q.model==0x32&&q.command==2);
     bad+=check("deleting a default persists instead of resurrecting it at reboot",!p5_user_put(0,0)&&(p5_user_reset(),!p5_user_used(0))&&p5_user_used(1));
     p5_bank_t empty;memset(&empty,0,sizeof empty);empty.magic=P5_BANK_MAGIC;
-    bad+=check("an existing intentionally empty saved bank keeps its empty collection",!st_save(OBJ_P5BANK0,&empty,sizeof empty)&&(p5_user_reset(),!p5_user_used(0)&&!p5_user_used(25))&&p5_user_used(26));
+    bad+=check("an existing intentionally empty saved bank keeps its empty collection",!st_save(OBJ_P5BANK0,&empty,sizeof empty)&&(p5_user_reset(),!p5_user_used(0)&&!p5_user_used(1)&&!p5_user_used(25)));
     reset();up_boot();
     p5_patch_init(&p);for(uint32_t i=88;i<133;i++)p.raw[i]=(uint8_t)(i*179u);
     int all=1;for(uint32_t slot=0;slot<128;slot++){p.raw[65]=(uint8_t)('A'+slot%26);all &= !native_put(ENGI_PROPHET,slot,(const uint8_t *)&p);}
