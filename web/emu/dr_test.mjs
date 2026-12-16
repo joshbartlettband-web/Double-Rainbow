@@ -518,6 +518,17 @@ check("OCT+: the keys an octave up", ex.web_octave() === 1);
 tap(B.OCTDN);
 check("OCT-: back", ex.web_octave() === 0);
 
+{ // the battery jar in the header: the glow follows the charge, blinks when empty, bubbles on USB power
+  const jar = (v, usb) => { ex.web_usb_power(usb); ex.web_batt(v); render(120); return ex.web_dr_jar() >> 4; };
+  check("battery jar: full 3, two bars 2, one bar 1, empty 0",
+        jar(620, 0) === 3 && jar(570, 0) === 2 && jar(540, 0) === 1 && jar(500, 0) === 0);
+  const a = ex.web_dr_jar() & 15; render(500);
+  check("..an empty jar blinks", (ex.web_dr_jar() & 15) !== a);
+  const u = jar(500, 1), p0 = ex.web_dr_jar() & 15; render(350);
+  check("..on USB power it is the charging jar, and the glow moves", u === 4 && (ex.web_dr_jar() & 15) !== p0);
+  ex.web_usb_power(0); ex.web_batt(620); render(120);
+}
+
 { // HOME + SAVE
   ex.web_buttons(1 << B.HOME | 1 << B.SAVE); render(2000); ex.web_buttons(0); render(300);
   check("HOME + SAVE let go after 2 s: still Double Rainbow", ex.web_dr_on() === 1);

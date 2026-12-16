@@ -697,6 +697,7 @@ static struct {
     char name_ed[DR_NAME_MAX + 1];           /* .. the name as it is being written: 10 letters or spaces */
     uint8_t agrp, astep;                     /* the arp's group on the cards (0: the character's knobs); its step drawn */
     uint32_t arp_t0;                         /* ARP pressed (0 not): a long hold turns the arp off */
+    uint8_t jar;                             /* the battery jar as drawn (dr_jar_state), so it redraws on a change */
 } drm DR_POOL;
 /* the beat (below, after the LEDs: dr_beat_*) */
 static struct {
@@ -1427,6 +1428,65 @@ static void dr_draw_note(void)
     cv_blit(0, DR_Y_SCENE);
 }
 
+/* The battery, as one of the Keeper's jars at the header's right (an idea from u/SillyMe2079 on r/MVaveFM1, who asked
+ * how much charge was left). The glow inside is the charge, read as the full Melodee reads it (ui_draw.c batt_shown):
+ * three bars gold and smiling, two teal and awake, one pink and sleepy, none an empty jar that blinks. On USB power
+ * the glow bubbles up and up, and a sparkle twinkles over the cork. Before the first reading: the jar, empty and still.
+ * dr_jar_state: the level (0..4, 5 not read yet) and the animation's phase, as one byte */
+#define DR_JAR_X 186                         /* its left: 11 x 19, rows 2..20 */
+#define DR_JAR_Y 2
+static uint32_t dr_jar_state(void)
+{
+    int32_t l = batt_shown();
+    if (l < 4 && !song.batt_raw)
+        return 5u << 4;
+    if (l == 4)
+        return 4u << 4 | (fm1_ms / 350u) % 4u;
+    return (uint32_t)l << 4 | (l == 0 ? (fm1_ms / 500u) & 1u : 0u);
+}
+
+static void dr_draw_jar(void)
+{
+    static const uint8_t FILL[4] = {0, 4, 8, 12};       /* the glow's height, rows of the 12 inside */
+    uint32_t st = dr_jar_state(), l = st >> 4, ph = st & 15u, h;
+    int32_t x = DR_JAR_X, y = DR_JAR_Y, fy;
+    uint16_t glass = l == 0 && ph ? DR_RGB(255, 120, 150) : DR_MID, glow, eye = DR_BG;
+    drm.jar = (uint8_t)st;
+    cv_rect(x + 3, y, 5, 1, DR_RGB(196, 142, 92));       /* the cork, lit on top */
+    cv_rect(x + 3, y + 1, 5, 2, DR_RGB(150, 100, 60));
+    cv_rect(x + 2, y + 3, 7, 1, glass);                  /* the rim, then the glass and the dark inside */
+    cv_rrect(x, y + 4, 11, 15, 4, glass, DR_BG);
+    cv_rrect(x + 1, y + 5, 9, 13, 3, DR_RGB(24, 16, 46), glass);
+    if (l >= 5u)
+        return;
+    h = l == 4u ? 4u + ph * 3u : FILL[l];                /* (USB: rising 4, 7, 10, 13, and again) */
+    if (h > 12u)
+        h = 12u;
+    glow = l == 4u || l == 3u ? DR_GOLD : l == 2u ? DR_TEAL : DR_RGB(255, 120, 150);
+    fy = y + 17 - (int32_t)h;
+    if (h)
+        cv_rrect(x + 1, fy, 9, (int32_t)h + 1, h >= 6u ? 3 : 2, glow, glass);
+    if (h >= 8u) {                                       /* a face on the glow: eyes, and a smile when full */
+        cv_rect(x + 3, fy + 3, 1, 2, eye);
+        cv_rect(x + 7, fy + 3, 1, 2, eye);
+        if (l >= 3u) {
+            cv_pset(x + 3, fy + 6, eye); cv_pset(x + 7, fy + 6, eye);
+            cv_rect(x + 4, fy + 7, 3, 1, eye);
+        }
+    } else if (h >= 4u) {                                /* sleepy: the eyes shut */
+        cv_rect(x + 2, fy + 2, 2, 1, eye);
+        cv_rect(x + 7, fy + 2, 2, 1, eye);
+    }
+    if (l == 4u) {                                       /* a bubble on its way up, and the sparkle */
+        cv_pset(x + 5, fy - 2, DR_GOLD);
+        if (ph & 1u) {
+            cv_pset(x + 10, y, DR_TEXT);
+            cv_pset(x + 9, y + 1, DR_TEXT); cv_pset(x + 10, y + 1, DR_GOLD); cv_pset(x + 11, y + 1, DR_TEXT);
+            cv_pset(x + 10, y + 2, DR_TEXT);
+        }
+    }
+}
+
 static void dr_draw_head(void)
 {
     const dr_char_t *c = &DR_CAST[dr.ch];
@@ -1437,8 +1497,9 @@ static void dr_draw_head(void)
     fmt_int(n + str_len(n), (int32_t)DR_NCHAR);
     cv_begin(240, DR_H_HEAD, DR_BG);
     cv_text_on(8, 2, &AF_M, c->name, DR_GOLD, DR_BG);
-    cv_rrect(196 - w - 10, 3, w + 10, 16, 4, DR_SURF, DR_BG);
-    cv_text_on(196 - w - 5, 4, &AF_S, c->tag, DR_TEAL, DR_SURF);
+    cv_rrect(182 - w - 10, 3, w + 10, 16, 4, DR_SURF, DR_BG);  /* (the tag ends before the battery jar) */
+    cv_text_on(182 - w - 5, 4, &AF_S, c->tag, DR_TEAL, DR_SURF);
+    dr_draw_jar();
     if (drb.on) {                                        /* a beat playing: its tempo, a dot that ticks on the beat */
         fmt_int(n, song.g[G_BPM]);
         cv_rrect(205, 9, 6, 6, 3, drb.q == 1u ? DR_GOLD : (drb.q & 1u) ? DR_PLUM : DR_DIM, DR_BG);
@@ -2359,6 +2420,8 @@ static int dr_frame(void)
         drm.dirty |= DR_D_NOTE;
     }
     dr_leds();
+    if (dr_jar_state() != drm.jar)                       /* (the battery jar: a new level, or its next frame) */
+        drm.dirty |= DR_D_HEAD;
     if (drm.dirty & DR_D_HEAD)
         dr_draw_head();
     if (drm.dirty & DR_D_LINE)

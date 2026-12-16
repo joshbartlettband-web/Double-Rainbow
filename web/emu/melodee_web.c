@@ -172,7 +172,8 @@ uint32_t _dsp_start[1], _dsp_end[1], _dsp_load[1], _dt_start[1], _dt_end[1], _dt
 uint32_t _pool_start[1], _pool_end[1], _pd_start[1], _pd_end[1], _pd_load[1], _rt_start[1], _rt_end[1], _rt_load[1];
 static uint32_t web_master_adc = 700;   /* MASTER, 0..1023 as the ADC reads it */
 enum { FM1_ADC_BATT = 3, FM1_ADC_MASTER = 4 };
-static int32_t fm1_adc_read(uint32_t ch) { return ch == FM1_ADC_MASTER ? (int32_t)web_master_adc : 620; }
+static uint32_t web_batt_adc = 620;     /* the battery, as the ADC reads it (620: full) */
+static int32_t fm1_adc_read(uint32_t ch) { return ch == FM1_ADC_MASTER ? (int32_t)web_master_adc : (int32_t)web_batt_adc; }
 static void fm1_adc_init(void) {}
 static void fm1_timer5_ack(void) {}
 static void fm1_timer5_start(void (*isr)(void), uint32_t prio) { (void)isr; (void)prio; }
@@ -432,6 +433,9 @@ EXPORT uint32_t web_engine(uint32_t t) { return trk[t % NTRK].engine; }
 EXPORT uint32_t web_test_user_preset(uint32_t i) { return (uint32_t)up_used(i); }
 /* Double Rainbow (dr.c; web/emu/dr_test.mjs) */
 EXPORT uint32_t web_dr_on(void) { return drm.on; }
+EXPORT void web_batt(uint32_t v) { web_batt_adc = v; song.batt_raw = (int32_t)v; }   /* (dr_test.mjs: the battery, at once) */
+EXPORT void web_usb_power(uint32_t on) { usb.config = on ? 1u : 0u; usb.suspended = 0; }   /* (.. on USB power) */
+EXPORT uint32_t web_dr_jar(void) { return dr_jar_state(); }                            /* (.. the jar: level << 4 | phase) */
 EXPORT uint32_t web_dr_char(void) { return dr.ch; }
 EXPORT uint32_t web_dr_knob(uint32_t m) { return dr.mv[dr.ch % DR_NCHAR][m & 3u]; }
 EXPORT uint32_t web_dr_arp(void) { return dra.on | (uint32_t)drm.agrp << 1; }          /* on, and the group shown */
