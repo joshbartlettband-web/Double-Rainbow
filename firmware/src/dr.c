@@ -1457,6 +1457,15 @@ static void dr_draw_jar(void)
     cv_rect(x + 2, y + 3, 7, 1, glass);                  /* the rim, then the glass and the dark inside */
     cv_rrect(x, y + 4, 11, 15, 4, glass, DR_BG);
     cv_rrect(x + 1, y + 5, 9, 13, 3, DR_RGB(24, 16, 46), glass);
+    {                                                    /* a bolt beside it, so it reads as the battery */
+        static const char *BOLT[8] = {"...##", "..##.", ".##..", "#####", "..##.", ".##..", ".#...", "#...."};
+        uint16_t bc = l == 4u || l == 3u ? DR_GOLD : l == 2u ? DR_TEAL : l == 1u ? DR_RGB(255, 120, 150) : glass;
+        uint32_t r, k;
+        for (r = 0; r < 8u; r++)                         /* (in the glow's colour) */
+            for (k = 0; k < 5u; k++)
+                if (BOLT[r][k] == '#')
+                    cv_pset(x - 7 + (int32_t)k, y + 7 + (int32_t)r, bc);
+    }
     if (l >= 5u)
         return;
     h = l == 4u ? 4u + ph * 3u : FILL[l];                /* (USB: rising 4, 7, 10, 13, and again) */
@@ -1497,8 +1506,8 @@ static void dr_draw_head(void)
     fmt_int(n + str_len(n), (int32_t)DR_NCHAR);
     cv_begin(240, DR_H_HEAD, DR_BG);
     cv_text_on(8, 2, &AF_M, c->name, DR_GOLD, DR_BG);
-    cv_rrect(182 - w - 10, 3, w + 10, 16, 4, DR_SURF, DR_BG);  /* (the tag ends before the battery jar) */
-    cv_text_on(182 - w - 5, 4, &AF_S, c->tag, DR_TEAL, DR_SURF);
+    cv_rrect(175 - w - 10, 3, w + 10, 16, 4, DR_SURF, DR_BG);  /* (the tag ends before the battery jar) */
+    cv_text_on(175 - w - 5, 4, &AF_S, c->tag, DR_TEAL, DR_SURF);
     dr_draw_jar();
     if (drb.on) {                                        /* a beat playing: its tempo, a dot that ticks on the beat */
         fmt_int(n, song.g[G_BPM]);
