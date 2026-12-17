@@ -1542,12 +1542,8 @@ static void dr_draw_line(void)
         t = DR_SONGS[drt.song % DR_NSONGS].title;
     else
         t = DR_CAST[dr.ch].line;
-    if (t) {
-        int32_t lw = text_w(&AF_S, "bat."), lx = DR_JAR_X + 6 - lw / 2;
+    if (t)
         cv_text_on(8, 1, &AF_S, t, c, DR_BG);
-        if (8 + text_w(&AF_S, t) + 6 <= lx)              /* the jar's label, under it, when the line leaves room */
-            cv_text_on(lx, 1, &AF_S, "bat.", DR_DIM, DR_BG);
-    }
     cv_blit(0, DR_Y_LINE);
 }
 
