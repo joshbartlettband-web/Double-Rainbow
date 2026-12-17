@@ -2,7 +2,7 @@
 
 ![Double Rainbow's startup screen](landing/screen-splash.png)
 
-Double Rainbow is free firmware for the M-VAVE FM-1, for players about ten and up. Thirty sounds have gotten out of
+Double Rainbow is free firmware for the M-VAVE FM-1, for players about ten and up. Thirty-seven sounds have gotten out of
 the Keeper's jars. Each one is a character, and each one is a real synth engine you learn by playing: Vesper runs on a
 Prophet-5, Shard is FM like a DX7, Tock is an 808.
 

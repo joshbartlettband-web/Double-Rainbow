@@ -41,3 +41,11 @@ python3 tools/art/fix_hollow.py
 python3 tools/art/procchar.py art/gemini/flitter_a.jpg flitter 84 92 90 4
 python3 tools/art/procchar.py art/gemini/mossback_a.jpg mossback 72 100 90 4
 for n in doze kite bramble hollow flitter mossback; do python3 tools/art/clear_fringe.py $n; done
+python3 tools/art/procchar.py art/gemini/spindle_b.jpg spindle 92 100 90 4      # seven more, for thirty-seven
+python3 tools/art/procchar.py art/gemini/ember_a.jpg ember 88 96 90 4
+python3 tools/art/procchar.py art/gemini/latch_a.jpg latch 80 96 90 4
+python3 tools/art/procchar.py art/gemini/thistle_a.jpg thistle 100 84 90 4
+python3 tools/art/procchar.py art/gemini/lumen_b.jpg lumen 80 100 90 4
+python3 tools/art/procchar.py art/gemini/copper_a.jpg copper 88 96 90 4
+python3 tools/art/procchar.py art/gemini/bellows_a.jpg bellows 88 100 90 4
+for n in spindle ember latch thistle lumen copper bellows; do python3 tools/art/clear_fringe.py $n; done

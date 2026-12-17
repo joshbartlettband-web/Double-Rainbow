@@ -219,6 +219,28 @@ turn, so its knobs are the bellows and the room, as Glint's are. Hollow joins Mu
 AUTO arp. **Josh to listen:** Doze's WOW and DUST, Kite's vowels, Bramble's kit against Tock's, Hollow's breath,
 Flitter's PUMP (is it a squeezebox?), Mossback's horn low down.
 
+**Built: seven more, for thirty-seven** (December 2026; concepts `art/gemini/spindle_b.jpg`, `ember_a.jpg`,
+`latch_a.jpg`, `thistle_a.jpg`, `lumen_b.jpg`, `copper_a.jpg`, `bellows_a.jpg`; screens
+`docs/mockups/seven_for_thirty_seven.png`). Seven of the ten from the concept page; Quill, Rattle and Brine wait on
+Josh's pick of their looks.
+
+| Character | Engine | Line | Knobs (what they move) | Ledger hook |
+| --- | --- | --- | --- | --- |
+| SPINDLE, a spider whose web is strung like a harp | FM6: HARP | Every thread in tune. | PLUCK (modulator level), SILK (detune), RING (release), DEW (reverb) | Each thread of her web is tuned to one jar, and the Line plays it. |
+| EMBER, a firefly who lost her light in a jar | ANALOG: SINE KEY held, a theremin | Hums to find her light. | SWOOP (slide), WAVER (vibrato), GLOW (drive), FADE (attack and release) | Her light stayed in a jar when the Keeper let her out. She hums looking for it. |
+| LATCH, the music box the Keeper used to wind | CZ-1: our own MUSIC BOX (`tools/own_sounds.py`) | Winds herself down now. | WINDUP (tremolo), WOBBLE (a slow pitch waver), SHINE (chorus), LID (reverb) | She winds herself now and plays a tune the Keeper never taught her. |
+| THISTLE, a dandelion clock | LOFI: ARP 8BIT | Make a wish. Hear it. | SCATTER (the chip's arpeggio), FLUFF (tone), DRIFT (vibrato), BREEZE (reverb) | It grew through the floor where the Line runs under the boards. |
+| LUMEN, a moonbow fish | FM6: DX MARIMBA with a longer ring and a motor, a vibraphone | Only out at night. | MOTOR (tremolo), MALLET (modulator level), RING (decay and release), NIGHT (reverb) | He comes out of the painted pond over the Keeper's door on clear nights. |
+| COPPER, a coil of the Keeper's wiring | VOICE: all buzz, no breath, sharp peaks: a robot | Says what he heard. | ROBOT (buzz and sharpness), WORDS (talk), WIRE (shift), VOWEL | The Line ran through him and he woke, talking in words heard through the wall. |
+| BELLOWS, a pufferfish with a harmonica | ANALOG: a square through a closing filter, a little noise | Puffs up to play. | PUFF (tremolo: hands round it), BREATH (noise), REED (cutoff), BEND (slide) | He came in a jar of sea water and found the harmonica in the Keeper's coat. |
+
+Lumen is leveled like Pip (mallets, by their own measure): at the top of P_LEVEL he is still about 5 dB under the
+tonal mean, so the loudness check counts him with the struck sounds. Latch is at the top of P_LEVEL too. Ember's
+GLOW is drive on a sine, which mostly makes it fuller, so its check is loudness, not brightness. Ember joins Murk,
+the Rabbit, Top, Gloam and Hollow on an AUTO arp. **Josh to listen:** Ember's slide (is it a theremin?), Latch
+winding down (WOBBLE), Thistle's SCATTER, Lumen's MOTOR (is it a vibraphone, and loud enough?), Copper's WORDS (does
+he talk?), Bellows' PUFF and BEND (is it a harmonica?).
+
 Watch for accidental look-alikes of known characters (a lesson from Rainbow mode). Change colors and features until each
 one reads as its own thing.
 

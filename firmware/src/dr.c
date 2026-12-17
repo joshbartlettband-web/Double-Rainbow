@@ -149,7 +149,7 @@ typedef struct {
     uint8_t glow[3];                         /* the horizon's colour while it sounds (0, 0, 0: the moonbow's bands) */
 } dr_char_t;
 #define DR_E_KEEP {-128, -128, -128, -128, -128, -128, -128, -128}
-#define DR_NCHAR 30u
+#define DR_NCHAR 37u
 #define DR_ECHO 14u                          /* (her ECHO knob is code: dr_frame schedules the repeats) */
 
 /* VESPER: our own Prophet program, a warm pad that opens slowly. Saw A and saw + pulse B a little apart, the SSI
@@ -451,6 +451,67 @@ static const dr_char_t DR_CAST[DR_NCHAR] = {
         {"AGE", "DETUNE", 20, {{DR_TP, P_E0 + 4, 0, 90}}},
         {"DEEP", "SUB", 30, {{DR_TP, P_E0 + 6, 0, 110}}},
     }, {0, 0, 0}},
+    /* SPINDLE: FM6's HARP, her web strung across the shelf. PLUCK is how bright the pick is (the modulator's level),
+     * SILK spreads the strings (detune), RING how long each hangs, DEW the reverb. */
+    {"SPINDLE", "FM6", "Every thread in tune.", ENGI_FM6, 18, DR_E_KEEP, {0, 0, 0, 0}, 120, 20, 50, {
+        {"PLUCK", "MOD|LEVEL", 46, {{DR_TP, P_E0 + 2, -40, 30}}},
+        {"SILK", "DETUNE", 20, {{DR_TP, P_E0 + 6, 0, 110}}},
+        {"RING", "RELEASE", 50, {{DR_TP, P_REL, 20, 110}}},
+        {"DEW", "REVERB", 40, {{DR_TP, P_REV, 0, 110}}},
+    }, {204, 170, 109}},                                        /* her golden strings */
+    /* EMBER: ANALOG's SINE KEY held, a theremin: a pure tone that slides. SWOOP is the slide, WAVER the vibrato,
+     * GLOW the drive (an edge on the sine), FADE how softly each note comes and goes. */
+    {"EMBER", "ANALOG", "Hums to find her light.", ENGI_ANALOG, 5, DR_E_KEEP, {30, 90, 120, 80}, 97, 20, 50, {
+        {"SWOOP", "SLIDE", 50, {{DR_TP, P_GLIDE, 0, 70}}},
+        {"WAVER", "VIBRATO", 40, {{DR_TP, P_LD_PIT, 0, 3}, {DR_TP, P_LRATE, 50, 84}}},
+        {"GLOW", "DRIVE", 20, {{DR_TP, P_E0 + 6, 0, 110}}},
+        {"FADE", "ATTACK|RELEASE", 30, {{DR_TP, P_ATK, 0, 80}, {DR_TP, P_REL, 30, 110}}},
+    }, {248, 193, 132}},                                        /* her lamp */
+    /* LATCH: the CZ-1 playing Double Rainbow's own MUSIC BOX (tone 10, tools/own_sounds.py). Nothing to turn in the
+     * engine, so: WINDUP the spring (tremolo), WOBBLE the wind-down (a slow pitch waver), SHINE the chorus, LID the
+     * reverb. */
+    {"LATCH", "CZ-1", "Winds herself down now.", ENGI_CZ, 10, DR_E_KEEP, {0, 0, 0, 0}, 127, 30, 50, {
+        {"WINDUP", "LFO|TO LEVEL", 20, {{DR_TP, P_LD_AMP, 0, 50}, {DR_TP, P_LRATE, 40, 80}}},
+        {"WOBBLE", "LFO|PITCH", 20, {{DR_TP, P_LD_PIT, 0, 3}}},
+        {"SHINE", "CHORUS", 30, {{DR_TP, P_CHOR, 0, 120}}},
+        {"LID", "REVERB", 40, {{DR_TP, P_REV, 0, 110}}},
+    }, {0, 0, 0}},
+    /* THISTLE: LOFI's ARP 8BIT, a chord blown into seeds of notes. SCATTER is the arpeggio, FLUFF the tone, DRIFT a
+     * vibrato, BREEZE the reverb. {CHIP WAVE DUTY CRSH | SWP VIB ARP TONE} */
+    {"THISTLE", "LOFI", "Make a wish. Hear it.", ENGI_LOFI, 2, DR_E_KEEP, {0, 0, 0, 0}, 100, 20, 40, {
+        {"SCATTER", "ARP", 60, {{DR_TP, P_E0 + 6, 0, 3}}},
+        {"FLUFF", "TONE", 50, {{DR_TP, P_E0 + 7, 20, 110}}},
+        {"DRIFT", "VIBRATO", 20, {{DR_TP, P_LD_PIT, 0, 2}, {DR_TP, P_LRATE, 40, 70}}},
+        {"BREEZE", "REVERB", 40, {{DR_TP, P_REV, 0, 110}}},
+    }, {0, 0, 0}},
+    /* LUMEN: FM6's DX MARIMBA with a longer ring and the motor on: a vibraphone. MOTOR is the pulse (tremolo),
+     * MALLET how hard it is struck (the modulator's level), RING the decay, NIGHT the reverb. */
+    {"LUMEN", "FM6", "Only out at night.", ENGI_FM6, 12, DR_E_KEEP, {0, 110, 40, 90}, 127, 20, 60, {
+        {"MOTOR", "LFO|TO LEVEL", 40, {{DR_TP, P_LD_AMP, 0, 50}, {DR_TP, P_LRATE, 40, 76}}},
+        {"MALLET", "MOD|LEVEL", 40, {{DR_TP, P_E0 + 2, -40, 30}}},
+        {"RING", "DECAY|RELEASE", 60, {{DR_TP, P_DEC, 30, 110}, {DR_TP, P_REL, 30, 110}}},
+        {"NIGHT", "REVERB", 50, {{DR_TP, P_REV, 0, 110}}},
+    }, {0, 0, 0}},                                              /* (his fins: the moonbow) */
+    /* COPPER: VOICE with all buzz and no breath, sharp peaks: a robot. ROBOT is the buzz and how sharp the peaks are,
+     * WORDS how fast it talks between two vowels, WIRE moves the voice up or down, VOWEL picks the first.
+     * {VOWL VOWL2 TALK SHIFT | BUZZ BRTH Q RAND} */
+    {"COPPER", "VOICE", "Says what he heard.", ENGI_VOICE, 1, {20, 100, 40, 0, 127, 0, 110, 0}, {5, 80, 115, 40},
+     100, 10, 30, {
+        {"ROBOT", "BUZZ|SHARP", 70, {{DR_TP, P_E0 + 4, 40, 127}, {DR_TP, P_E0 + 6, 40, 127}}},
+        {"WORDS", "TALK", 40, {{DR_TP, P_E0 + 2, 0, 100}}},
+        {"WIRE", "SHIFT", 50, {{DR_TP, P_E0 + 3, -12, 12}}},
+        {"VOWEL", "AH|TO OO", 20, {{DR_TP, P_E0, 0, 127}}},
+    }, {67, 158, 135}},                                         /* his eyes */
+    /* BELLOWS: ANALOG's square through a closing filter, with a little noise: a harmonica. PUFF is the hands round it
+     * opening and closing (tremolo), BREATH the noise, REED the cutoff, BEND how far each note slides in.
+     * {WAVE DTN MIX NOIS | CUT RES DRV KTR} */
+    {"BELLOWS", "ANALOG", "Puffs up to play.", ENGI_ANALOG, 0, {1, 8, 40, 15, 70, 20, 20, 64}, {20, 80, 110, 40},
+     102, 20, 30, {
+        {"PUFF", "LFO|TO LEVEL", 30, {{DR_TP, P_LD_AMP, 0, 50}, {DR_TP, P_LRATE, 50, 84}}},
+        {"BREATH", "NOISE", 30, {{DR_TP, P_E0 + 3, 0, 70}}},
+        {"REED", "CUTOFF", 50, {{DR_TP, P_E0 + 4, 30, 110}}},
+        {"BEND", "SLIDE", 20, {{DR_TP, P_GLIDE, 0, 50}}},
+    }, {0, 0, 0}},
 };
 
 static struct {
@@ -501,6 +562,13 @@ static const uint8_t DR_ARPS[DR_NCHAR][DRA_N] = {
     {W, 1, 2, 90, 12, 5, 80, 0, A, 30, 4, 20, 0, 30, 20, 10},  /* Hollow: hums to itself */
     {B, 2, 2, 50, 12, 12, 100, 0, K, 10, 0, 20, 0, 20, 60, 0},  /* Flitter: a squeezebox run */
     {D, 0, 1, 95, 8, 3, 100, 0, K, 10, 0, 20, 0, 20, 40, 0},  /* Mossback: three slow notes, down */
+    {U, 2, 3, 40, 16, 12, 100, 0, K, 10, 0, 20, 0, 10, 40, 0},  /* Spindle: up the strings */
+    {W, 0, 1, 95, 8, 4, 85, 0, A, 30, 3, 20, 20, 30, 20, 20},  /* Ember: hums by herself, looking */
+    {D, 2, 2, 50, 16, 12, 100, 0, K, 0, 4, 0, 0, 0, 30, 0},  /* Latch: the same tune, round and round */
+    {J, 3, 3, 25, 16, 10, 70, 40, K, 40, 0, 30, 0, 40, 30, 30},  /* Thistle: seeds on the wind */
+    {B, 1, 2, 70, 12, 9, 95, 0, K, 10, 2, 15, 20, 20, 40, 0},  /* Lumen: rolling mallets, at night */
+    {U, 2, 1, 40, 16, 8, 100, 10, K, 20, 4, 20, 0, 0, 60, 10},  /* Copper: beeps and words */
+    {B, 1, 1, 70, 12, 8, 95, 0, K, 10, 2, 15, 40, 30, 50, 0},  /* Bellows: a shuffle, in and out */
 };
 #undef U
 #undef D
@@ -1838,6 +1906,27 @@ static const dr_beat_t DR_BEATS[DR_NCHAR] = {   /* the cast's order */
     {"SLOWPOKE", 70, 88, 104,                    /* Mossback: slow and heavy, in no hurry */
      {"x.........x.....", "........x.......", 0, "x...x...x...x...", 0, ".............x..", 0, 0},
      {36, 1, 1, 1, 1, 1, 1, 1, 31, 1, 1, 1, 1, 1, 1, 1}},
+    {"COBWEB", 96, 90, 98,                       /* Spindle: light steps, a web's bounce */
+     {"x.......x.x.....", "....x.......x...", 0, "x.x.x.x.x.x.x.x.", 0, 0, "......x.......x.", 0},
+     {36, 0, 0, 43, 0, 0, 48, 0, 41, 0, 0, 48, 0, 0, 43, 0}},
+    {"NIGHTLIGHT", 84, 90, 100,                  /* Ember: slow and warm, a summer night */
+     {"x.........x.....", "........x.......", 0, "..x...x...x...x.", 0, 0, 0, 0},
+     {36, 1, 1, 1, 1, 1, 0, 0, 41, 1, 1, 1, 43, 1, 0, 0}},
+    {"WIND-UP", 100, 88, 96,                     /* Latch: a toy's tick and turn */
+     {"x.......x.......", 0, 0, 0, 0, 0, "x...x...x...x...", "....x.......x..."},
+     {36, 0, 0, 0, 43, 0, 0, 0, 48, 0, 0, 0, 43, 0, 0, 0}},
+    {"DRIFTING", 110, 88, 98,                    /* Thistle: light and lifting */
+     {"x.....x.........", "....x.......x...", 0, "x.xxx.x.x.xxx.x.", 0, 0, 0, 0},
+     {36, 0, 0, 48, 0, 0, 36, 0, 41, 0, 0, 48, 0, 0, 43, 0}},
+    {"MIDNIGHT", 88, 92, 100,                    /* Lumen: a cool, late swing */
+     {"x.........x.....", "....x.......x...", 0, "x..x.xx..x.xx..x", 0, 0, "..x.......x.....", 0},
+     {36, 0, 0, 43, 0, 0, 41, 0, 36, 0, 0, 43, 0, 46, 48, 0}},
+    {"CIRCUIT", 124, 92, 98,                     /* Copper: clipped and electric */
+     {"x...x...x...x...", 0, "....x.......x...", "xx.xxx.xxx.xxx.x", 0, 0, "..x..x....x..x..", 0},
+     {36, 36, 0, 48, 36, 36, 0, 48, 36, 36, 0, 48, 43, 0, 46, 0}},
+    {"SHUFFLE", 96, 90, 100,                     /* Bellows: a slow blues shuffle */
+     {"x.....x...x.....", "....x.......x...", 0, "x..x.xx..x.xx..x", 0, 0, 0, 0},
+     {36, 0, 0, 40, 43, 0, 0, 45, 46, 0, 0, 45, 43, 0, 0, 40}},
 };
 
 static int32_t dr_beat_shift(void)           /* the bass's move from C: the chord's root (WEAVE, CAST) or the key */

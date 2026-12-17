@@ -32,6 +32,13 @@ EYES = {
     "hollow": [(28, 48, 32, 54), (43, 48, 47, 54)],
     "flitter": [],                                      # (his eyes are shut already: he is grinning)
     "mossback": [(13, 35, 17, 39), (24, 35, 27, 39)],
+    "spindle": [(39, 20, 45, 27), (50, 17, 55, 24)],
+    "ember": [(18, 31, 26, 41), (36, 31, 43, 41)],
+    "latch": [(10, 54, 20, 61), (29, 57, 38, 64)],
+    "thistle": [],                                      # (her eyes are shut already: she is smiling)
+    "lumen": [(21, 36, 31, 45)],
+    "copper": [(50, 44, 60, 55), (71, 44, 78, 55)],
+    "bellows": [(46, 25, 57, 32), (76, 23, 83, 31)],
 }
 OUTLINE = (34, 18, 12)
 LID = {"hermit": (231, 89, 58)}          # by hand where the colour round the eye is not the lid (Hermit: his horn)

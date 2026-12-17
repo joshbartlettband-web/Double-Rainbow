@@ -41,12 +41,19 @@ GLOW = {                                 # by hand, as the sprites' own colours:
     "hollow": [(250, 200, 104)],                        # its eyes, in the empty jar
     "flitter": [],
     "mossback": [],
+    "spindle": [(204, 170, 109)],                       # her golden strings
+    "ember": [(247, 177, 101), (248, 193, 132)],        # her lamp
+    "latch": [],
+    "thistle": [],
+    "lumen": [],                                        # (the moonbow: his fins)
+    "copper": [(67, 158, 135)],                         # his eyes and grille
+    "bellows": [],
     "echo": [(205, 235, 225)],                          # her eyes and the fog's glow
 }
 SCOPE = {                                # a window that shows the Line, the live wave (firmware/src/dr.c dr_scope_px):
     "hush": [(43, 63, 68), (54, 132, 121)],             # her locket's glass and its painted trace
 }
-SPRITES = ["vesper", "shard", "squall", "wick", "tock", "mote", "murk", "bog", "hush", "tumbler", "glint", "hermit", "burrow", "pip", "echo", "fork", "ants", "rabbit", "top", "cairn", "stray", "tuppence", "gloam", "tinker", "doze", "kite", "bramble", "hollow", "flitter", "mossback"]          # the cast's order (firmware/src/dr.c DR_CAST)
+SPRITES = ["vesper", "shard", "squall", "wick", "tock", "mote", "murk", "bog", "hush", "tumbler", "glint", "hermit", "burrow", "pip", "echo", "fork", "ants", "rabbit", "top", "cairn", "stray", "tuppence", "gloam", "tinker", "doze", "kite", "bramble", "hollow", "flitter", "mossback", "spindle", "ember", "latch", "thistle", "lumen", "copper", "bellows"]          # the cast's order (firmware/src/dr.c DR_CAST)
 
 
 def rgb565(c):
