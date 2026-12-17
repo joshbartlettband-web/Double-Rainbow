@@ -1513,11 +1513,13 @@ static void dr_draw_head(void)
 /* the line under the header: the character's, or a message for a moment (OCT, the HOME + SAVE countdown) */
 static void dr_draw_line(void)
 {
+    const char *t = 0;
+    uint32_t c = DR_MID;
     cv_begin(240, 16, DR_BG);
     if (drm.msg[0])
-        cv_text_on(8, 1, &AF_S, drm.msg, DR_TEAL, DR_BG);
+        t = drm.msg, c = DR_TEAL;
     else if (drm.codex)
-        cv_text_on(8, 1, &AF_S, "CODEX", DR_TEAL, DR_BG);
+        t = "CODEX", c = DR_TEAL;
     else if (drm.agrp) {                                 /* the arp's group, and its steps: hits filled, now gold */
         uint32_t k, n = dra.p[DRA_STEPS], h = dra.p[DRA_HITS], x0 = 232u - n * 7u;
         cv_text_on(8, 1, &AF_S, DRA_GROUP[drm.agrp - 1u], DR_TEAL, DR_BG);
@@ -1526,11 +1528,17 @@ static void dr_draw_line(void)
                      dra.on && drm.astep == k + 1u ? DR_GOLD : (k * (h < n ? h : n)) % n < h ? DR_TEXT : DR_PLUM, DR_BG);
     }
     else if (dr_kmode == DRK_SCRY)
-        cv_text_on(8, 1, &AF_S, DR_SCRY_LINE[drs.drill % 3u], DR_MID, DR_BG);
+        t = DR_SCRY_LINE[drs.drill % 3u];
     else if (dr_kmode == DRK_TRACE)
-        cv_text_on(8, 1, &AF_S, DR_SONGS[drt.song % DR_NSONGS].title, DR_MID, DR_BG);
+        t = DR_SONGS[drt.song % DR_NSONGS].title;
     else
-        cv_text_on(8, 1, &AF_S, DR_CAST[dr.ch].line, DR_MID, DR_BG);
+        t = DR_CAST[dr.ch].line;
+    if (t) {
+        int32_t lw = text_w(&AF_S, "bat."), lx = DR_JAR_X + 6 - lw / 2;
+        cv_text_on(8, 1, &AF_S, t, c, DR_BG);
+        if (8 + text_w(&AF_S, t) + 6 <= lx)              /* the jar's label, under it, when the line leaves room */
+            cv_text_on(lx, 1, &AF_S, "bat.", DR_DIM, DR_BG);
+    }
     cv_blit(0, DR_Y_LINE);
 }
 

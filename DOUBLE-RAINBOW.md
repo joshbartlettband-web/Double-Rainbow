@@ -240,7 +240,7 @@ The FM-1 starts in Double Rainbow every time it powers on.
 | EDIT held | The cards show what each knob really moves. |
 | SCL | The codex: the Keeper's ledger, the engine's story, then something to try (PRESETS turns the pages). SCL again closes it. |
 | OCT- / OCT+ | The keys an octave down or up (two each way). In SCRY: the drill. In TRACE: the song. |
-| (the header's right) | The battery, as one of the Keeper's jars beside the character's tag. Its glow is the charge, from the same reading as the full Melodee's battery: three bars gold and smiling, two teal, one pink and sleepy, none an empty jar that blinks pink. On USB power the glow keeps filling up and a sparkle twinkles over the cork. Asked for by u/SillyMe2079 (December 2026). `dr.c` dr_draw_jar. |
+| (the header's right) | The battery, as one of the Keeper's jars beside the character's tag. Its glow is the charge, from the same reading as the full Melodee's battery: three bars gold and smiling, two teal, one pink and sleepy, none an empty jar that blinks pink. On USB power the glow keeps filling up and a sparkle twinkles over the cork. A small "bat." sits under it, in the line below, unless the line is too long to leave room (Glint and Hush). Asked for by u/SillyMe2079 (December 2026). `dr.c` dr_draw_jar. |
 | HOME + SAVE held 3 s | The full Melodee, as it would have started (track 1 gets its own sound back; nothing is saved). Double Rainbow comes back at the next power-on. |
 
 Tests: `web/emu/dr_test.mjs` drives it like a player on the browser build, on every push (the cast and its engines,
